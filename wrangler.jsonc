@@ -1,0 +1,167 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "web",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  "observability": {
+    "enabled": true,
+  },
+  "workers_dev": true,
+  "upload_source_maps": true,
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jornapharmacy-db-local",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations",
+      "migrations_table": "d1_migrations",
+      "remote": false,
+    },
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "MAIL_QUEUE",
+        "queue": "mail-queue",
+      },
+    ],
+    "consumers": [
+      {
+        "queue": "mail-queue",
+      },
+    ],
+  },
+  "vars": {
+    "ENVIRONMENT": "development",
+    "VITE_ENVIRONMENT": "development",
+    "VITE_SITE_URL": "http://localhost:3000",
+    "LOG_LEVEL": "info",
+    "VITE_SUPPORT_MAIL": "milon.chandra.dey.92@gmail.com",
+    "VITE_SYSTEM_MAIL": "milon.chandra.dey.92@gmail.com",
+    "MAIL_USER": "milon.chandra.dey.92@gmail.com",
+    "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAHIRF8GHE69SLTM8",
+    "TRUSTED_ORIGINS": "http://localhost:3000",
+    "DOMAIN": "localhost",
+  },
+  "secrets": {
+    "required": [
+      "MAIL_PASS",
+      "BETTER_AUTH_SECRET",
+      "TURNSTILE_SECRET_KEY",
+    ],
+  },
+  "env": {
+    "staging": {
+      "name": "web-staging",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "jornapharmacy-db-stage",
+          "database_id": "01c002c3-f105-4444-9746-e4783c033335",
+          "migrations_dir": "migrations",
+          "migrations_table": "d1_migrations",
+          "remote": true,
+        },
+      ],
+      "queues": {
+        "producers": [
+          {
+            "binding": "MAIL_QUEUE",
+            "queue": "mail-queue-staging",
+          },
+        ],
+        "consumers": [
+          {
+            "queue": "mail-queue-staging",
+          },
+        ],
+      },
+      "ratelimits": [
+        {
+          "name": "RATE_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 60, "period": 60 },
+        },
+      ],
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "VITE_ENVIRONMENT": "staging",
+        "VITE_SITE_URL": "https://web-staging.jorna-pharmacy.workers.dev",
+        "LOG_LEVEL": "info",
+        "VITE_SUPPORT_MAIL": "milon.chandra.dey.92@gmail.com",
+        "VITE_SYSTEM_MAIL": "milon.chandra.dey.92@gmail.com",
+        "MAIL_USER": "milon.chandra.dey.92@gmail.com",
+        "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAHIRF8GHE69SLTM8",
+        "TRUSTED_ORIGINS": "https://web-staging.jorna-pharmacy.workers.dev",
+        "DOMAIN": "jorna-pharmacy.workers.dev",
+      },
+      "secrets": {
+        "required": [
+          "MAIL_PASS",
+          "BETTER_AUTH_SECRET",
+          "TURNSTILE_SECRET_KEY",
+        ],
+      },
+    },
+    "production": {
+      "name": "web",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "jornapharmacy-db",
+          "database_id": "a81bfd70-80e0-436a-ad06-61fb39cf2517",
+          "migrations_dir": "migrations",
+          "migrations_table": "d1_migrations",
+          "remote": true,
+        },
+      ],
+      "queues": {
+        "producers": [
+          {
+            "binding": "MAIL_QUEUE",
+            "queue": "mail-queue",
+          },
+        ],
+        "consumers": [
+          {
+            "queue": "mail-queue",
+          },
+        ],
+      },
+      "ratelimits": [
+        {
+          "name": "RATE_LIMITER",
+          "namespace_id": "1001",
+          "simple": { "limit": 60, "period": 60 },
+        },
+      ],
+      "vars": {
+        "ENVIRONMENT": "production",
+        "VITE_ENVIRONMENT": "production",
+        "VITE_SITE_URL": "https://web.jorna-pharmacy.workers.dev",
+        "LOG_LEVEL": "warn",
+        "VITE_SUPPORT_MAIL": "milon.chandra.dey.92@gmail.com",
+        "VITE_SYSTEM_MAIL": "milon.chandra.dey.92@gmail.com",
+        "MAIL_USER": "milon.chandra.dey.92@gmail.com",
+        "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAHIRF8GHE69SLTM8",
+        "TRUSTED_ORIGINS": "https://web.jorna-pharmacy.workers.dev",
+        "DOMAIN": "jorna-pharmacy.workers.dev",
+      },
+      "secrets": {
+        "required": [
+          "MAIL_PASS",
+          "BETTER_AUTH_SECRET",
+          "TURNSTILE_SECRET_KEY",
+        ],
+      },
+    },
+  },
+}
