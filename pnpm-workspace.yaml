@@ -1,3 +1,18 @@
 allowBuilds:
   esbuild: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@sentry/browser-utils@11.30.0'
+  - '@sentry/browser@11.30.0'
+  - '@sentry/bundler-plugins@11.30.0'
+  - '@sentry/cloudflare@11.30.0'
+  - '@sentry/core@11.30.0'
+  - '@sentry/feedback@11.30.0'
+  - '@sentry/node@11.30.0'
+  - '@sentry/opentelemetry@11.30.0'
+  - '@sentry/react@11.30.0'
+  - '@sentry/replay-canvas@11.30.0'
+  - '@sentry/replay@11.30.0'
+  - '@sentry/server-runtime-injection@11.30.0'
+  - '@sentry/server-utils@11.30.0'
+  - '@sentry/tanstackstart-react@11.30.0'

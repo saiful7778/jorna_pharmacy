@@ -1,19 +1,34 @@
-import { createRouter, ErrorComponent } from "@tanstack/react-router";
+import * as Sentry from "@sentry/tanstackstart-react";
+import { createRouter } from "@tanstack/react-router";
 
+import { RouteErrorComponent } from "./components/shared/RouteErrorComponent";
+import { env } from "./lib/env";
+import { sentryDataCollection } from "./lib/sentry-config";
 import { createQueryClient } from "./lib/tanstack-query/query-client.orpc";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
-  return createRouter({
+  const router = createRouter({
     routeTree,
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
-    defaultErrorComponent: ({ error }) => <ErrorComponent error={error} />,
+    defaultErrorComponent: RouteErrorComponent,
     context: {
       queryClient: createQueryClient(),
     },
   });
+
+  if (!router.isServer && env.VITE_SENTRY_DSN) {
+    Sentry.init({
+      dsn: env.VITE_SENTRY_DSN,
+      integrations: [Sentry.tanstackRouterBrowserTracingIntegration(router)],
+      tracesSampleRate: 0.1,
+      dataCollection: sentryDataCollection,
+    });
+  }
+
+  return router;
 }
 
 declare module "@tanstack/react-router" {

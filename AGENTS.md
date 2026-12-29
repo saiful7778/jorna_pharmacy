@@ -50,6 +50,7 @@ Verify with `pnpm typecheck && pnpm lint && pnpm check` before claiming work is 
 ## Architecture
 
 - Requests: `src/server.ts` wraps the TanStack Start handler with rate limiting and security headers, and consumes the `mail-queue` Cloudflare Queue for outbound mail.
+- Observability: Sentry wraps the Worker and TanStack Start handlers (`src/server.ts`, `src/start.ts`, `src/lib/sentry-config.ts`). `SENTRY_DSN` is a Worker secret (Sentry stays off when unset), `VITE_SENTRY_DSN` is the optional browser DSN, and source map upload reads `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN`. Server logs are sanitized JSON forwarded to Sentry logs, and request IDs follow queued mail through the envelope. `src/start.ts` also re-adds CSRF protection because a custom start file disables TanStack Start's default.
 - Routes are file-based in `src/routes`; the public landing sits under `src/routes/_publicLayout/` and inherits nav and footer. Auth routes live under `_authLayout`, dashboard under `dashboard/_dashboardLayout`. Adding a page means adding one file.
 - SEO/metadata: `plugins/metadata-plugin.ts` scans Vite's `public/` directory and exposes `virtual:metadata` (icons, manifest, OG/Twitter images, with dimensions). **Drop assets into `public/` with conventional names** rather than hand-writing tags; extend `plugins/metadata.d.ts` if you add a field. Routes call `pageMetadata({ ... })` or `globalMetadata()` from `#/lib/build-metadata`.
 - No i18n: all visible strings are plain English. Do not add Paraglide/inlang or locale routing.

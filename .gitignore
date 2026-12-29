@@ -82,6 +82,7 @@ web_modules/
 .env.*.local
 .env.local
 .env.keys
+.env.sentry-build-plugin
 !.env.example
 
 # --- Cloudflare Worker secrets (uploaded via `wrangler secret bulk`) ---

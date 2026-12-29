@@ -13,6 +13,9 @@ export default defineConfig((ctx) => {
           workersDev: true,
           observability: {
             enabled: true,
+            logs: { enabled: true, headSamplingRate: 1 },
+            traces: { enabled: true, headSamplingRate: 0.1 },
+            issues: { enabled: true },
           },
           triggers: [
             triggers.queue({
@@ -35,6 +38,7 @@ export default defineConfig((ctx) => {
             VITE_TURNSTILE_SITE_KEY: bindings.text("0x4AAAAAAHIRF8GHE69SLTM8"),
             BETTER_AUTH_SECRET: bindings.secret(),
             TURNSTILE_SECRET_KEY: bindings.secret(),
+            SENTRY_DSN: bindings.secret(),
             TRUSTED_ORIGINS: bindings.text(
               "https://web.jorna-pharmacy.workers.dev"
             ),
@@ -71,6 +75,9 @@ export default defineConfig((ctx) => {
           workersDev: true,
           observability: {
             enabled: true,
+            logs: { enabled: true, headSamplingRate: 1 },
+            traces: { enabled: true, headSamplingRate: 0.1 },
+            issues: { enabled: true },
           },
           triggers: [
             triggers.queue({
@@ -93,6 +100,7 @@ export default defineConfig((ctx) => {
             VITE_TURNSTILE_SITE_KEY: bindings.text("0x4AAAAAAHIRF8GHE69SLTM8"),
             BETTER_AUTH_SECRET: bindings.secret(),
             TURNSTILE_SECRET_KEY: bindings.secret(),
+            SENTRY_DSN: bindings.secret(),
             TRUSTED_ORIGINS: bindings.text(
               "https://web-staging.jorna-pharmacy.workers.dev"
             ),
@@ -129,6 +137,9 @@ export default defineConfig((ctx) => {
           workersDev: true,
           observability: {
             enabled: true,
+            logs: { enabled: true, headSamplingRate: 1 },
+            traces: { enabled: true, headSamplingRate: 0.1 },
+            issues: { enabled: true },
           },
           triggers: [
             triggers.queue({
@@ -149,6 +160,7 @@ export default defineConfig((ctx) => {
             VITE_TURNSTILE_SITE_KEY: bindings.text("0x4AAAAAAHIRF8GHE69SLTM8"),
             BETTER_AUTH_SECRET: bindings.secret(),
             TURNSTILE_SECRET_KEY: bindings.secret(),
+            SENTRY_DSN: bindings.secret(),
             TRUSTED_ORIGINS: bindings.text("http://localhost:3000"),
             DOMAIN: bindings.text("localhost"),
             DB: bindings.d1({

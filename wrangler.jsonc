@@ -6,6 +6,9 @@
   "main": "src/server.ts",
   "observability": {
     "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "issues": { "enabled": true },
   },
   "workers_dev": true,
   "upload_source_maps": true,
@@ -56,6 +59,7 @@
       "MAIL_PASS",
       "BETTER_AUTH_SECRET",
       "TURNSTILE_SECRET_KEY",
+      "SENTRY_DSN",
     ],
   },
   "env": {

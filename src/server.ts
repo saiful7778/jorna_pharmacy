@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/cloudflare";
+import { wrapFetchWithSentry } from "@sentry/tanstackstart-react";
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 
 import { isRateLimited } from "#/lib/rate-limit";
@@ -6,6 +8,7 @@ import { withSecurityHeaders } from "#/lib/security-headers";
 import { getDb } from "./lib/db.server";
 import { env } from "./lib/env";
 import { queueLog } from "./lib/logger.server";
+import { sentryDataCollection } from "./lib/sentry-config";
 import { bindMailQueue } from "./mail";
 
 const serverEntry = createServerEntry({
@@ -29,7 +32,7 @@ const serverEntry = createServerEntry({
 
 const QUEUES = new Set(["mail-queue"]);
 
-export default {
+const worker = {
   fetch(request) {
     return serverEntry.fetch(request);
   },
@@ -49,3 +52,17 @@ export default {
     }).handleBatch(batch);
   },
 } satisfies ExportedHandler<Env>;
+
+wrapFetchWithSentry(
+  worker as unknown as Parameters<typeof wrapFetchWithSentry>[0]
+);
+
+export default Sentry.withSentry((workerEnv) => {
+  if (!workerEnv.SENTRY_DSN) return undefined;
+
+  return {
+    dsn: workerEnv.SENTRY_DSN,
+    tracesSampleRate: 0.1,
+    dataCollection: sentryDataCollection,
+  };
+}, worker);
