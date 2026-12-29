@@ -68,7 +68,7 @@ export const requireSessions = createServerFn({ method: "GET" }).handler(
     try {
       return await getSessionContext();
     } catch (error) {
-      authLog.error({ err: error }, "auth.session.resolve_failed");
+      authLog.error("auth.session.resolve_failed", { error });
       throw error;
     }
   }

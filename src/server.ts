@@ -38,7 +38,7 @@ const worker = {
   },
   async queue(batch): Promise<void> {
     if (!QUEUES.has(batch.queue)) {
-      queueLog.warn({ queue: batch.queue }, "queue.unknown");
+      queueLog.warn("queue.unknown", { queue: batch.queue });
       return;
     }
 

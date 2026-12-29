@@ -6,6 +6,7 @@ export const mailQueueEnvelopeSchema = z.object({
   threadId: z.string().min(1).optional(),
   isSystemMail: z.boolean().default(true),
   queuedAt: z.number().int().nonnegative(),
+  requestId: z.string().trim().min(1).max(128).optional(),
 });
 
 export type MailQueueEnvelope = z.infer<typeof mailQueueEnvelopeSchema>;

@@ -1,58 +1,88 @@
 import pino from "pino";
-import PinoPretty from "pino-pretty";
 
-export type LogLevel = pino.Level;
+import {
+  buildLogFields,
+  parseLogLine,
+  REDACTED,
+  sanitizeLogValue,
+} from "./logger.utils";
+
+export type LogLevel = "fatal" | "error" | "warn" | "info" | "debug" | "trace";
 export type ConfigurableLogLevel = LogLevel | "silent";
+export type LogContext = Record<string, unknown>;
 
-export interface LoggerConfig {
-  logLevel: ConfigurableLogLevel;
-  serviceName: string;
-  isDev: boolean;
+export interface Logger {
+  info: (event: string, context?: LogContext) => void;
+  warn: (event: string, context?: LogContext) => void;
+  error: (event: string, context?: LogContext) => void;
 }
 
-export type LoggerType = pino.Logger<never, boolean>;
-export type LoggerDestination = pino.DestinationStream;
+export interface LoggerConfig {
+  level?: ConfigurableLogLevel;
+  destination?: pino.DestinationStream;
+}
 
-const prettyOptions = {
-  singleLine: true,
-  colorize: true,
-  translateTime: "SYS:standard",
-  ignore: "pid,hostname",
+type EmittedLevel = "info" | "warn" | "error";
+
+export { serializeError } from "./logger.utils";
+
+export const consoleDestination: pino.DestinationStream = {
+  write(line: string) {
+    const trimmed = line.trimEnd();
+    const level = parseLogLine(trimmed)?.level;
+
+    if (level === "error") console.error(trimmed);
+    else if (level === "warn") console.warn(trimmed);
+    else console.info(trimmed);
+  },
 };
 
-const pretty = PinoPretty.prettyFactory(prettyOptions);
-
-export function logger(config: LoggerConfig, destination?: LoggerDestination) {
-  const options: pino.LoggerOptions = {
-    level: config.logLevel,
-    base: { service: config.serviceName },
-    timestamp: pino.stdTimeFunctions.isoTime,
-    redact: {
-      paths: [
-        "req.headers.authorization",
-        "req.headers.cookie",
-        "req.body.password",
-        "req.body.token",
-        `res.headers["set-cookie"]`,
-        "user.token",
-      ],
-      censor: "[REDACTED]",
-    },
-    serializers: {
-      err: pino.stdSerializers.err,
-    },
-    browser: {
-      serialize: true,
-      write(log) {
-        const entry = { service: config.serviceName, ...log };
-        console.log(
-          config.isDev ? pretty(entry).trimEnd() : JSON.stringify(entry)
-        );
+export function createLogger(
+  scope: LogContext = {},
+  config: LoggerConfig = {}
+): Logger {
+  const rootLogger = pino(
+    {
+      level: config.level ?? "info",
+      messageKey: "event",
+      timestamp: pino.stdTimeFunctions.isoTime,
+      base: { service: "jorna-pharmacy" },
+      formatters: {
+        level: (label) => ({ level: label }),
+      },
+      redact: {
+        paths: [
+          "req.headers.authorization",
+          "req.headers.cookie",
+          "req.body.password",
+          "req.body.token",
+          'res.headers["set-cookie"]',
+          "user.token",
+        ],
+        censor: REDACTED,
       },
     },
+    config.destination ?? consoleDestination
+  );
+
+  const safeScope: LogContext = {};
+  for (const [key, value] of Object.entries(scope)) {
+    const sanitized = sanitizeLogValue(value);
+    if (sanitized !== undefined) safeScope[key] = sanitized;
+  }
+
+  const instance =
+    Object.keys(safeScope).length > 0
+      ? rootLogger.child(safeScope)
+      : rootLogger;
+
+  const write = (level: EmittedLevel, event: string, context?: LogContext) => {
+    instance[level](buildLogFields(context), event);
   };
 
-  if (destination) return pino(options, destination);
-
-  return pino(options, config.isDev ? PinoPretty(prettyOptions) : undefined);
+  return {
+    info: (event, context) => write("info", event, context),
+    warn: (event, context) => write("warn", event, context),
+    error: (event, context) => write("error", event, context),
+  };
 }

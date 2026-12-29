@@ -1,4 +1,5 @@
 import type { DatabaseType } from "#/db/clients/drizzle-client";
+import { getRequestId } from "#/lib/request-context";
 
 import type { QueueMailResult } from "../mail.types";
 import { mailQueueEnvelopeSchema } from "../mailQueue.schema";
@@ -76,6 +77,7 @@ export class QueueMailService implements IQueueMailService {
         threadId,
         isSystemMail,
         queuedAt: Date.now(),
+        requestId: getRequestId(),
       });
 
       return { success: true, emailId, threadId };

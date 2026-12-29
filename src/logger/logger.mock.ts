@@ -1,14 +1,11 @@
 import { vi } from "vitest";
 
-import type { LoggerType } from "./logger";
+import type { Logger } from "./logger";
 
-export function getLoggerMock() {
+export function getLoggerMock(): Logger {
   return {
-    fatal: vi.fn(),
-    error: vi.fn(),
-    warn: vi.fn(),
     info: vi.fn(),
-    debug: vi.fn(),
-    trace: vi.fn(),
-  } as unknown as LoggerType;
+    warn: vi.fn(),
+    error: vi.fn(),
+  };
 }

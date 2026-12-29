@@ -1,5 +1,5 @@
 import type { DatabaseType } from "#/db/clients/drizzle-client";
-import type { LoggerType } from "#/logger/logger";
+import type { Logger } from "#/logger/logger";
 
 import { MailQueueProcessor } from "./consumer/mailQueue.consumer";
 import type { MailQueueBatchLike } from "./consumer/mailQueue.consumer";
@@ -16,7 +16,7 @@ export function bindMailQueue({
   mailTransportConfig,
 }: {
   db: DatabaseType;
-  logger: LoggerType;
+  logger: Logger;
   mailTransportConfig: MailTransportConfig;
 }): MailQueueBinding {
   return new MailQueueProcessor(

@@ -1,5 +1,8 @@
+import * as Sentry from "@sentry/cloudflare";
+
 import type { DatabaseType } from "#/db/clients/drizzle-client";
-import type { LoggerType } from "#/logger/logger";
+import { runWithOptionalRequestId } from "#/lib/request-context";
+import type { Logger } from "#/logger/logger";
 
 import { mailQueueEnvelopeSchema } from "../mailQueue.schema";
 import { isStatusAdvance, statusesAtOrAbove } from "../mailStatus";
@@ -30,17 +33,17 @@ export class MailQueueProcessor {
   constructor(
     private readonly database: DatabaseType,
     private readonly transport: IMailTransport,
-    private readonly logger: LoggerType
+    private readonly logger: Logger
   ) {}
 
   async processMessage(body: unknown): Promise<MailProcessResult> {
     const parsed = mailQueueEnvelopeSchema.safeParse(body);
 
     if (!parsed.success) {
-      this.logger.error(
-        { issues: parsed.error.issues },
-        "mail.queue.invalid_payload"
-      );
+      this.logger.error("mail.queue.invalid_payload", {
+        error: parsed.error,
+        issuePaths: parsed.error.issues.map((issue) => issue.path.join(".")),
+      });
 
       return { status: "invalid" };
     }
@@ -51,7 +54,7 @@ export class MailQueueProcessor {
     const email = await emailService.getEmailById(emailId);
 
     if (!email) {
-      this.logger.warn({ emailId }, "mail.queue.email_not_found");
+      this.logger.warn("mail.queue.email_not_found", { emailId });
 
       return { status: "invalid", emailId };
     }
@@ -60,10 +63,10 @@ export class MailQueueProcessor {
     const alreadySent = statusesAtOrAbove("sent").includes(email.status);
 
     if (alreadySent) {
-      this.logger.info(
-        { emailId, status: email.status },
-        "mail.queue.already_sent"
-      );
+      this.logger.info("mail.queue.already_sent", {
+        emailId,
+        status: email.status,
+      });
 
       return { status: "skipped", emailId };
     }
@@ -75,13 +78,13 @@ export class MailQueueProcessor {
       await emailService
         .advanceEmailStatus(emailId, "sent", { messageId })
         .catch((error: unknown) => {
-          this.logger.error(
-            { emailId, error },
-            "mail.queue.status_update_failed"
-          );
+          this.logger.error("mail.queue.status_update_failed", {
+            emailId,
+            error,
+          });
         });
 
-      this.logger.info({ emailId, messageId }, "mail.queue.sent");
+      this.logger.info("mail.queue.sent", { emailId, messageId });
 
       return { status: "sent", emailId, messageId };
     } catch (error) {
@@ -91,13 +94,13 @@ export class MailQueueProcessor {
           .updateEmailById(emailId, { status: "failed" })
           .catch(() => undefined);
       } else {
-        this.logger.warn(
-          { emailId, status: email.status },
-          "mail.queue.failure_ignored_already_sent"
-        );
+        this.logger.warn("mail.queue.failure_ignored_already_sent", {
+          emailId,
+          status: email.status,
+        });
       }
 
-      this.logger.error({ emailId, error }, "mail.queue.send_failed");
+      this.logger.error("mail.queue.send_failed", { emailId, error });
 
       throw error;
     }
@@ -105,13 +108,31 @@ export class MailQueueProcessor {
 
   async handleBatch(batch: MailQueueBatchLike): Promise<void> {
     for (const message of batch.messages) {
-      try {
-        await this.processMessage(message.body);
-        message.ack();
-      } catch (error) {
-        this.logger.warn({ messageId: message.id, error }, "mail.queue.retry");
-        message.retry();
-      }
+      const requestId = readRequestId(message.body);
+      await runWithOptionalRequestId(requestId, async () => {
+        try {
+          await this.processMessage(message.body);
+          message.ack();
+        } catch (error) {
+          this.logger.warn("mail.queue.retry", {
+            messageId: message.id,
+            error,
+          });
+          Sentry.captureException(error);
+          message.retry();
+        }
+      });
     }
   }
+}
+
+function readRequestId(body: unknown): string | undefined {
+  if (typeof body !== "object" || body === null || !("requestId" in body)) {
+    return undefined;
+  }
+
+  const requestId = (body as { requestId?: unknown }).requestId;
+  return typeof requestId === "string" && requestId.trim()
+    ? requestId.trim().slice(0, 128)
+    : undefined;
 }

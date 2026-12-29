@@ -1,15 +1,21 @@
-import { logger } from "#/logger/logger";
-import type { LoggerType } from "#/logger/logger";
+import { consoleDestination, createLogger } from "#/logger/logger";
+import type { LoggerConfig } from "#/logger/logger";
+import { sentryLoggerDestination } from "#/logger/sentry-logger";
 
 import { env } from "./env";
 
-export const log: LoggerType = logger({
-  logLevel: env.LOG_LEVEL,
-  serviceName: "app",
-  isDev: env.ENVIRONMENT === "development",
-});
+const config: LoggerConfig = {
+  level: env.LOG_LEVEL,
+  destination: {
+    write(line) {
+      consoleDestination.write(line);
+      sentryLoggerDestination.write(line);
+    },
+  },
+};
 
-export const authLog = log.child({ module: "auth" });
-export const notificationLog = log.child({ module: "notification" });
-export const mailLog = log.child({ module: "mail" });
-export const queueLog = log.child({ module: "queue" });
+export const log = createLogger({}, config);
+export const authLog = createLogger({ module: "auth" }, config);
+export const notificationLog = createLogger({ module: "notification" }, config);
+export const mailLog = createLogger({ module: "mail" }, config);
+export const queueLog = createLogger({ module: "queue" }, config);
