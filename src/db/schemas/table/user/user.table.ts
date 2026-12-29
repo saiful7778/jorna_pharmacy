@@ -18,13 +18,18 @@ import {
 import { RoleEnumSchema } from "../../enums/zod-db-enums";
 import type { RoleEnumType } from "../../enums/zod-db-enums";
 import { AccountTable } from "../account.table";
+import { CompanyPaymentTable } from "../company";
+import { CustomerPaymentTable } from "../customer";
 import { EmailTable } from "../email";
 import {
   NotificationSettingsTable,
   NotificationTable,
   PushSubscriptionTable,
 } from "../notification";
+import { PurchaseReturnTable, PurchaseTable } from "../purchase";
 import { UserRoleTable } from "../role-permission";
+import { SaleInvoiceTable, SaleTable } from "../sale";
+import { SaleClosingTable } from "../saleClosing.table";
 import { SessionTable } from "../session.table";
 import { UserDeviceTable } from "./userDevice.table";
 import { UserEventTable } from "./userEvent.table";
@@ -70,6 +75,26 @@ export const UserRelations = relations(UserTable, ({ many }) => ({
   }),
   devices: many(UserDeviceTable, { relationName: "UserDeviceToUser" }),
   events: many(UserEventTable, { relationName: "UserEventToUser" }),
+  // business
+  companyPayments: many(CompanyPaymentTable, {
+    relationName: "CompanyPaymentToCreatedBy",
+  }),
+  customerPayments: many(CustomerPaymentTable, {
+    relationName: "CustomerPaymentToCreatedBy",
+  }),
+  sales: many(SaleTable, { relationName: "SaleToCreatedBy" }),
+  saleInvoices: many(SaleInvoiceTable, {
+    relationName: "SaleInvoiceToReservedBy",
+  }),
+  purchases: many(PurchaseTable, {
+    relationName: "PurchaseToCreatedBy",
+  }),
+  purchaseReturns: many(PurchaseReturnTable, {
+    relationName: "PurchaseReturnToCreatedBy",
+  }),
+  saleClosings: many(SaleClosingTable, {
+    relationName: "SaleClosingToClosedBy",
+  }),
   // notification
   notifications: many(NotificationTable, {
     relationName: "NotificationToRecipient",
