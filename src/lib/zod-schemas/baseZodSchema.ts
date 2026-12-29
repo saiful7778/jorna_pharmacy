@@ -60,3 +60,14 @@ export const LOG_LEVEL_SCHEMA = z.enum([
   "debug",
   "trace",
 ] as Array<LogLevel>);
+
+export const RangeSearchEnumSchema = z.enum([
+  "TODAY",
+  "THIS_WEEK",
+  "THIS_MONTH",
+  "LAST_WEEK",
+  "LAST_MONTH",
+  "CUSTOM_DAY",
+  "CUSTOM_MONTH",
+]);
+export type RangeSearchEnum = z.infer<typeof RangeSearchEnumSchema>;
