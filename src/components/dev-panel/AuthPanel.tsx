@@ -76,10 +76,22 @@ export function AuthPanel() {
   return (
     <div className="flex flex-col gap-2 p-2">
       <ButtonSpinner
+        onClick={() => handleLogin("superadmin@mail.com")}
+        isLoading={isLoading}
+      >
+        Super Admin Login
+      </ButtonSpinner>
+      <ButtonSpinner
         onClick={() => handleLogin("admin@mail.com")}
         isLoading={isLoading}
       >
         Admin Login
+      </ButtonSpinner>
+      <ButtonSpinner
+        onClick={() => handleLogin("employee@mail.com")}
+        isLoading={isLoading}
+      >
+        Employee Login
       </ButtonSpinner>
       <ButtonSpinner
         onClick={() => handleLogin("user@mail.com")}

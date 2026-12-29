@@ -30,6 +30,8 @@ const ROLE_BADGE_VARIANT: Record<
   "default" | "secondary" | "outline" | "destructive"
 > = {
   ADMIN: "default",
+  EMPLOYEE: "secondary",
+  SUPER_ADMIN: "destructive",
   USER: "outline",
 };
 

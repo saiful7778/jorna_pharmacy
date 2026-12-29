@@ -1,7 +1,21 @@
-export const ROLES = ["USER", "ADMIN"] as const;
+export const ROLES = ["USER", "EMPLOYEE", "ADMIN", "SUPER_ADMIN"] as const;
 
 export const PERMISSION_LEVEL = ["system", "self"] as const;
-export const RESOURCE_TYPE = ["user", "role_permission", "report"] as const;
+export const RESOURCE_TYPE = [
+  "user",
+  "role_permission",
+  "report",
+  "purchase",
+  "purchase_return",
+  "company",
+  "company_payment",
+  "medicine",
+  "customer",
+  "customer_payment",
+  "salary",
+  "sale",
+  "sale_closing",
+] as const;
 export const ACTION_TYPE = [
   "create",
   "read",

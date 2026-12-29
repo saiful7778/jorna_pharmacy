@@ -35,10 +35,22 @@ const DEFAULT_USERS: Array<{
     seed: "user",
   },
   {
+    name: "Employee Jane",
+    email: "employee@mail.com",
+    role: RoleEnumSchema.enum.EMPLOYEE,
+    seed: "employee",
+  },
+  {
     name: "Admin Smith",
     email: "admin@mail.com",
     role: RoleEnumSchema.enum.ADMIN,
     seed: "admin",
+  },
+  {
+    name: "Super Admin",
+    email: "superadmin@mail.com",
+    role: RoleEnumSchema.enum.SUPER_ADMIN,
+    seed: "superadmin",
   },
 ];
 
