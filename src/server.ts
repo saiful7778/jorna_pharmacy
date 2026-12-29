@@ -7,8 +7,10 @@ import { withSecurityHeaders } from "#/lib/security-headers";
 
 import { getDb } from "./lib/db.server";
 import { env } from "./lib/env";
-import { queueLog } from "./lib/logger.server";
+import { log, queueLog } from "./lib/logger.server";
+import { runWithRequestId } from "./lib/request-context";
 import { sentryDataCollection } from "./lib/sentry-config";
+import { runWithWorkerEnv } from "./lib/worker-env";
 import { bindMailQueue } from "./mail";
 
 const serverEntry = createServerEntry({
@@ -30,26 +32,53 @@ const serverEntry = createServerEntry({
   },
 });
 
-const QUEUES = new Set(["mail-queue"]);
+const QUEUES = new Set(["mail-queue", "mail-queue-staging"]);
 
 const worker = {
-  fetch(request) {
-    return serverEntry.fetch(request);
-  },
-  async queue(batch): Promise<void> {
-    if (!QUEUES.has(batch.queue)) {
-      queueLog.warn("queue.unknown", { queue: batch.queue });
-      return;
-    }
+  fetch(request, workerEnv) {
+    const requestId = crypto.randomUUID();
+    const startedAt = Date.now();
+    const path = new URL(request.url).pathname;
 
-    await bindMailQueue({
-      db: getDb(),
-      logger: queueLog,
-      mailTransportConfig: {
-        user: env.MAIL_USER,
-        pass: env.MAIL_PASS,
-      },
-    }).handleBatch(batch);
+    return runWithRequestId(requestId, () =>
+      runWithWorkerEnv(workerEnv, async () => {
+        try {
+          const response = await serverEntry.fetch(request);
+          log.info("request.completed", {
+            method: request.method,
+            path,
+            status: response.status,
+            durationMs: Date.now() - startedAt,
+          });
+          return response;
+        } catch (error) {
+          log.error("request.failed", {
+            method: request.method,
+            path,
+            durationMs: Date.now() - startedAt,
+            error,
+          });
+          throw error;
+        }
+      })
+    );
+  },
+  async queue(batch, workerEnv): Promise<void> {
+    await runWithWorkerEnv(workerEnv, async () => {
+      if (!QUEUES.has(batch.queue)) {
+        queueLog.warn("queue.unknown", { queue: batch.queue });
+        return;
+      }
+
+      await bindMailQueue({
+        db: getDb(),
+        logger: queueLog,
+        mailTransportConfig: {
+          user: env.MAIL_USER,
+          pass: env.MAIL_PASS,
+        },
+      }).handleBatch(batch);
+    });
   },
 } satisfies ExportedHandler<Env>;
 

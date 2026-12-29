@@ -1,4 +1,6 @@
-import { env } from "cloudflare:workers";
+import { env as runtimeEnv } from "cloudflare:workers";
+
+import { getWorkerEnv } from "./worker-env";
 
 // Subresource fetches are skipped: only documents/API calls are worth counting.
 const SUBRESOURCE = new Set([
@@ -28,6 +30,7 @@ export async function isRateLimited(req: Request): Promise<boolean> {
   // overwrites cf-connecting-ip at the edge, so this cannot be spoofed.
   if (ip === "127.0.0.1" || ip === "::1") return false;
 
-  const { success } = await env.RATE_LIMITER.limit({ key: ip });
+  const rateLimiter = getWorkerEnv()?.RATE_LIMITER ?? runtimeEnv.RATE_LIMITER;
+  const { success } = await rateLimiter.limit({ key: ip });
   return !success;
 }

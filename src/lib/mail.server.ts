@@ -6,15 +6,20 @@ import type { MailService } from "#/mail/services/mail.service";
 
 import { getDb } from "./db.server";
 import { env } from "./env";
+import { getWorkerEnv } from "./worker-env";
 
 let mail: MailService | undefined;
+let queueBinding: Env["MAIL_QUEUE"] | undefined;
 
 export function getMail(): MailService {
-  if (mail) return mail;
+  const binding = getWorkerEnv()?.MAIL_QUEUE ?? runtimeEnv.MAIL_QUEUE;
 
+  if (mail && queueBinding === binding) return mail;
+
+  queueBinding = binding;
   mail = createMailFactory({
     database: getDb(),
-    queue: runtimeEnv.MAIL_QUEUE,
+    queue: binding,
     mailConfig: {
       appName: APP_NAME,
       supportMail: env.VITE_SUPPORT_MAIL,
