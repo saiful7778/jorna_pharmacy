@@ -6,6 +6,7 @@ import {
   EMAIL_EVENT_TYPE,
   EMAIL_RECIPIENT_TYPE,
   EMAIL_STATUS,
+  MEDICINE_TYPE,
   NOTIFICATION_CATEGORY,
   NOTIFICATION_LEVEL,
   PERMISSION_LEVEL,
@@ -52,3 +53,6 @@ export const NotificationLevelEnumSchema = z.enum(NOTIFICATION_LEVEL);
 export type NotificationLevelEnumType = z.infer<
   typeof NotificationLevelEnumSchema
 >;
+
+export const MedicineTypeEnumSchema = z.enum(MEDICINE_TYPE);
+export type MedicineTypeEnumType = z.infer<typeof MedicineTypeEnumSchema>;

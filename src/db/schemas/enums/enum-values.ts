@@ -76,3 +76,13 @@ export const NOTIFICATION_LEVEL = [
   "WARNING",
   "ERROR",
 ] as const;
+
+export const MEDICINE_TYPE = [
+  "tablet",
+  "capsule",
+  "syrup",
+  "drop",
+  "injection",
+  "cream",
+  "other",
+] as const;
