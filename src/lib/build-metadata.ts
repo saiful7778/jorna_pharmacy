@@ -3,6 +3,7 @@ import * as discovered from "virtual:metadata";
 import {
   APP_DESCRIPTION,
   APP_NAME,
+  DEVELOPER,
   OWNER,
   THEME_COLOR_DARK,
   THEME_COLOR_LIGHT,
@@ -34,7 +35,8 @@ export const { globalMetadata, pageMetadata, createPageMetadata } =
         follow: true,
         index: true,
       },
-      authors: [{ name: OWNER.name }],
+      authors: [{ name: OWNER.name }, { name: DEVELOPER.name }],
+      creator: DEVELOPER.name,
       manifest: discovered.manifest ?? "/site.webmanifest",
       jsonLd: profilePageJsonLD(),
     }),

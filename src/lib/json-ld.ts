@@ -1,4 +1,4 @@
-import { APP_DESCRIPTION, APP_NAME, OWNER } from "#/constant";
+import { APP_DESCRIPTION, APP_NAME, DEVELOPER, OWNER } from "#/constant";
 
 import { env } from "./env";
 import { createJsonLd } from "./structured-data";
@@ -21,7 +21,9 @@ export const {
   itemListJsonLD,
 } = jsonLd;
 
-/** Organization owner + WebSite nodes, emitted site-wide from the root route. */
+const developerId = `${siteUrl}/#developer`;
+
+/** Organization owner + developer + WebSite nodes, emitted site-wide from the root route. */
 export const profilePageJsonLD = () =>
   graph(
     person({
@@ -29,10 +31,19 @@ export const profilePageJsonLD = () =>
       description: APP_DESCRIPTION,
       email: env.VITE_SUPPORT_MAIL,
     }),
+    {
+      "@type": "Person",
+      "@id": developerId,
+      name: DEVELOPER.name,
+      email: DEVELOPER.email,
+      url: DEVELOPER.website,
+      sameAs: [DEVELOPER.website],
+    },
     website({
       name: APP_NAME,
       description: APP_DESCRIPTION,
       inLanguage: "en",
+      creator: { "@id": developerId },
     })
   );
 

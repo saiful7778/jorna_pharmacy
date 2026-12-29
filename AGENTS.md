@@ -3,7 +3,7 @@
 Boilerplate for Jorna Pharmacy. TanStack Start (SSR) on Cloudflare Workers, React 19, Tailwind v4, Better Auth dashboard. English only — no translation layer. Email uses `worker-mailer` over Gmail SMTP.
 
 - **Owner:** Milon Chandra Day — milon.chandra.dey.92@gmail.com
-- **Developer:** Saiful Islam — saiful@mail.saifulislamrafi.com
+- **Developer:** Saiful Islam — saiful@mail.saifulislamrafi.com — https://saifulislamrafi.com
 
 Package manager is **pnpm** only (`pnpm-lock.yaml`, `pnpm-workspace.yaml`).
 

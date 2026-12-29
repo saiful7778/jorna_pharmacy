@@ -12,6 +12,7 @@ export const OWNER = {
 export const DEVELOPER = {
   name: "Saiful Islam",
   email: "saiful@mail.saifulislamrafi.com",
+  website: "https://saifulislamrafi.com",
 } as const;
 
 export const THEME_COLOR_DARK = "#0d0e0e";

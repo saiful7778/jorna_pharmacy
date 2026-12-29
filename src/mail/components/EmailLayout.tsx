@@ -11,6 +11,8 @@ import {
   Text,
 } from "react-email";
 
+import { DEVELOPER } from "#/constant";
+
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function EmailLayout({
@@ -64,6 +66,15 @@ export function EmailLayout({
               </Text>
               <Text className="text-mutated-foreground text-xs">
                 {`© ${CURRENT_YEAR} ${appName}`}
+              </Text>
+              <Text className="text-center text-xs text-muted-foreground">
+                {"Developed by "}
+                <a
+                  href={DEVELOPER.website}
+                  className="text-muted-foreground underline"
+                >
+                  {DEVELOPER.name}
+                </a>
               </Text>
             </Section>
           </Container>

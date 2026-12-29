@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-router";
 import { createClientOnlyFn } from "@tanstack/react-start";
 import {
+  ExternalLink,
   KeyRound,
   LogOut,
   MonitorSmartphone,
@@ -28,7 +29,7 @@ import {
   DropdownMenuTrigger,
 } from "#/components/ui/dropdown-menu";
 import { UserAvatar } from "#/components/UserAvatar";
-import { DEFAULT_UNAUTH_PATH } from "#/constant";
+import { DEFAULT_UNAUTH_PATH, DEVELOPER } from "#/constant";
 import { authClient } from "#/features/auth/auth.client";
 import { useAuthStore } from "#/zustand/auth/AuthStoreContext";
 
@@ -123,6 +124,21 @@ export function TopbarUser() {
               </DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem
+            render={
+              <a
+                href={DEVELOPER.website}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            <ExternalLink />
+            <span>Developed by {DEVELOPER.name}</span>
+          </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
+import { DeveloperCredit } from "#/components/shared/DeveloperCredit";
 import { DEFAULT_AUTH_PATH } from "#/constant";
 import { privatePageMetadata } from "#/lib/build-metadata";
 
@@ -21,6 +22,7 @@ function AuthLayout() {
           <Outlet />
         </div>
       </div>
+      <DeveloperCredit />
     </div>
   );
 }

@@ -3,7 +3,7 @@
 Boilerplate for the Jorna Pharmacy project built with TanStack Start on Cloudflare Workers.
 
 - **Owner:** Milon Chandra Day — <milon.chandra.dey.92@gmail.com>
-- **Developer:** Saiful Islam — <saiful@mail.saifulislamrafi.com>
+- **Developer:** Saiful Islam — <saiful@mail.saifulislamrafi.com> — <https://saifulislamrafi.com>
 
 ## Features
 
