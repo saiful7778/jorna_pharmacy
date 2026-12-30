@@ -1,4 +1,17 @@
-import { House, Settings, ShieldUser, User, UsersRound } from "lucide-react";
+import {
+  Banknote,
+  Boxes,
+  BuildingComplex,
+  Contact,
+  House,
+  Landmark,
+  Receipt,
+  Settings,
+  ShieldUser,
+  ShoppingCart,
+  User,
+  UsersRound,
+} from "lucide-react";
 
 import type {
   PermissionType,
@@ -26,6 +39,87 @@ export const sidebarMenuLinks: Array<SidebarGroupMenuLinkType> = [
         pathRegex: /^\/dashboard\/?$/,
         icon: <House />,
       },
+    ],
+  },
+  {
+    groupName: "Finance",
+    items: [
+      {
+        title: "Daily Sale",
+        path: "/dashboard/sale-closings",
+        pathRegex: /^\/dashboard\/sale-closings\/?$/,
+        permissions: manageOrList("sale_closing"),
+        icon: <Landmark />,
+      },
+    ],
+  },
+  {
+    groupName: "Sales",
+    items: [
+      {
+        title: "Sales",
+        path: "/dashboard/sales",
+        pathRegex: /^\/dashboard\/sales\/?$/,
+        permissions: manageOrList("sale"),
+        icon: <Receipt />,
+      },
+      {
+        title: "Customers",
+        path: "/dashboard/customers",
+        pathRegex: /^\/dashboard\/customers$/,
+        permissions: manageOrList("customer"),
+        icon: <Contact />,
+      },
+      {
+        title: "Customer Payments",
+        path: "/dashboard/customers/payments",
+        pathRegex: /^\/dashboard\/customers\/payments$/,
+        permissions: manageOrList("customer_payment"),
+        icon: <Banknote />,
+      },
+    ],
+  },
+  {
+    groupName: "Inventory",
+    items: [
+      {
+        title: "Medicines",
+        path: "/dashboard/medicines",
+        pathRegex: /^\/dashboard\/medicines\/?$/,
+        permissions: manageOrList("medicine"),
+        icon: <Boxes />,
+      },
+    ],
+  },
+  {
+    groupName: "Suppliers",
+    items: [
+      {
+        title: "Company",
+        path: "/dashboard/companies",
+        pathRegex: /^\/dashboard\/companies$/,
+        permissions: manageOrList("company"),
+        icon: <BuildingComplex />,
+      },
+      {
+        title: "Company Payments",
+        path: "/dashboard/companies/payments",
+        pathRegex: /^\/dashboard\/companies\/payments$/,
+        permissions: manageOrList("company_payment"),
+        icon: <Banknote />,
+      },
+      {
+        title: "Company Purchases",
+        path: "/dashboard/companies/purchases",
+        pathRegex: /^\/dashboard\/companies\/purchases$/,
+        permissions: manageOrList("purchase"),
+        icon: <ShoppingCart />,
+      },
+    ],
+  },
+  {
+    groupName: "Administration",
+    items: [
       {
         title: "All Users",
         path: "/dashboard/users",
