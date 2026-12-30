@@ -1,6 +1,6 @@
 allowBuilds:
   esbuild: true
-  msgpackr-extract: set this to true or false
+  msgpackr-extract: true
   workerd: true
 minimumReleaseAgeExclude:
   - '@sentry/browser-utils@11.30.0'
