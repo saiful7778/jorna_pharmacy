@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
+import { DeveloperCredit } from "#/components/shared/DeveloperCredit";
 import { AppSidebar } from "#/components/shared/sidebar/AppSidebar";
 import { Topbar } from "#/components/shared/topbar";
 import { SidebarInset, SidebarProvider } from "#/components/ui/sidebar";
@@ -59,6 +60,9 @@ function RouteComponent() {
           <main className="min-h-[calc(100vh-125px)] flex-1">
             <Outlet />
           </main>
+          <footer className="sticky bottom-0 z-40 flex shrink-0 items-center justify-center border-t border-sidebar-border bg-sidebar px-4 py-2">
+            <DeveloperCredit />
+          </footer>
         </SidebarInset>
       </SidebarProvider>
     </AuthStoreProvider>
