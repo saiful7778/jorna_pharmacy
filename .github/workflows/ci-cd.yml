@@ -3,7 +3,7 @@ name: CI-CD
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 concurrency:
@@ -57,7 +57,7 @@ jobs:
 
   deploy:
     needs: ci
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -74,4 +74,15 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm deploy:stage
+        if: github.ref == 'refs/heads/dev'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_STAGING_API_TOKEN }}
+          ENVIRONMENT: staging
+          VITE_ENVIRONMENT: staging
+          VITE_SITE_URL: https://web-staging.jorna-pharmacy.workers.dev
+          TRUSTED_ORIGINS: https://web-staging.jorna-pharmacy.workers.dev
+          LOG_LEVEL: info
+
       - run: pnpm deploy:prod
+        if: github.ref == 'refs/heads/main'
