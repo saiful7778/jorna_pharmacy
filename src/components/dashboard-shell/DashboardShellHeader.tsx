@@ -16,7 +16,7 @@ export function DashboardShellHeader({
   );
 }
 
-export function DashboardShellHeaderActive({
+export function DashboardShellHeaderAction({
   className,
   ...props
 }: React.ComponentProps<"div">) {

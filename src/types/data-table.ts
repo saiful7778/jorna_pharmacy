@@ -1,8 +1,8 @@
 import type {
   CellData,
-  ColumnDef,
   RowData,
   TableFeatures,
+  ColumnDef as TanStackColumnDef,
 } from "@tanstack/react-table";
 
 import type { DataTableFeatures } from "#/components/data-table/table-features";
@@ -50,8 +50,9 @@ export type FilterVariant =
   | "select"
   | "multiSelect";
 
-export type ColumnType<T extends RowData> = Array<
-  ColumnDef<DataTableFeatures, T>
+export type ColumnDef<T extends RowData> = TanStackColumnDef<
+  DataTableFeatures,
+  T
 >;
 
 export type FiltersType = Partial<{

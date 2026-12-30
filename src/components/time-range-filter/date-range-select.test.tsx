@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { DateRangeSelect } from "./date-range-select";
 
-vi.mock("@/zustand/auth/AuthStoreContext", () => ({
+vi.mock("#/zustand/auth/AuthStoreContext", () => ({
   useAuthStore: (selector: (state: unknown) => unknown) =>
     selector({ user: { timezone: "UTC" } }),
 }));
