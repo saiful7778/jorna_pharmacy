@@ -162,6 +162,6 @@ pnpm db:seed:stage      # seed roles/permissions in staging
 
 GitHub Actions (`.github/workflows/ci-cd.yml`) runs install, typecheck, lint, tests, and build on every PR/push, then on `main` migrates and deploys staging (`pnpm db:migrate:stage`, `pnpm deploy:stage`) and deploys production (`pnpm deploy:prod`).
 
-Required CI secrets: `MAIL_PASS`, `BETTER_AUTH_SECRET`, `TURNSTILE_SECRET_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+Required CI secrets: `MAIL_PASS`, `BETTER_AUTH_SECRET`, `TURNSTILE_SECRET_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_STAGING_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 
 See `AGENTS.md` for additional project conventions and gotchas.
