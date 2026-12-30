@@ -1,3 +1,4 @@
+import { clearAll } from "../clearAll";
 import { seedUsers } from "../dev-seed/user.seed";
 import { seedPermission } from "../permission.seed";
 import { seedRolePermission } from "../rolePermission.seed";
@@ -9,6 +10,8 @@ async function main() {
   const { db, dispose } = await seedDbClient();
 
   try {
+    await clearAll(db);
+
     const roles = await seedRoles(db);
     const permissions = await seedPermission(db);
     const rolesAndPermissions = await seedRolePermission(
