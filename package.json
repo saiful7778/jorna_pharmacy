@@ -2,6 +2,25 @@
   "name": "jorna-pharmacy",
   "private": true,
   "type": "module",
+  "description": "Pharmacy management system for Jorna Pharmacy — inventory, sales, purchases, customers, suppliers and daily finances.",
+  "keywords": [
+    "pharmacy",
+    "inventory",
+    "sales",
+    "tanstack-start",
+    "cloudflare-workers",
+    "drizzle",
+    "orpc",
+    "better-auth"
+  ],
+  "homepage": "https://web.jorna-pharmacy.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saiful7778/jorna_pharmacy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saiful7778/jorna_pharmacy/issues"
+  },
   "author": {
     "name": "Milon Chandra Day",
     "email": "milon.chandra.dey.92@gmail.com"
@@ -14,7 +33,10 @@
       "url": "https://saifulislamrafi.com"
     }
   ],
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=26.13.1"
+  },
   "imports": {
     "#/*": "./src/*"
   },
