@@ -3,7 +3,7 @@ import { useCallback, useEffect } from "react";
 import type { RowData } from "@tanstack/react-table";
 import { cn } from "cn";
 import { Loader, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 
 import type { DataTableTable } from "#/components/data-table/table-features";
 
@@ -14,7 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
 interface DataTableActionBarProps<
   TData extends RowData,
-> extends React.ComponentProps<typeof motion.div> {
+> extends React.ComponentProps<typeof m.div> {
   table: DataTableTable<TData>;
   visible?: boolean;
   portalContainer?: Element | DocumentFragment | null;
@@ -48,7 +48,7 @@ function DataTableActionBar<TData extends RowData>({
     <Portal container={portalContainer} className="pointer-events-none">
       <AnimatePresence>
         {visible && (
-          <motion.div
+          <m.div
             role="toolbar"
             aria-orientation="horizontal"
             initial={{ opacity: 0, y: 20 }}
@@ -62,7 +62,7 @@ function DataTableActionBar<TData extends RowData>({
             {...props}
           >
             {children}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </Portal>
