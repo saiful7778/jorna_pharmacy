@@ -2,6 +2,8 @@ import { onError, ORPCError } from "@orpc/client";
 import { ValidationError } from "@orpc/contract";
 import z from "zod";
 
+import { getApiMessages } from "#/constant/apiMessage";
+
 import { baseOs } from "../orpc.base";
 
 export const errorMiddleware = baseOs.middleware(
@@ -47,8 +49,9 @@ export const errorMiddleware = baseOs.middleware(
     }
 
     if (error instanceof Error) {
+      console.error("Unhandled procedure error", error);
       throw new ORPCError("INTERNAL_SERVER_ERROR", {
-        message: error.message,
+        message: getApiMessages().GENERAL.INTERNAL_SERVER_ERROR,
         cause: error,
         status: 500,
       });
