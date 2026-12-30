@@ -1,5 +1,16 @@
 import { implement, ORPCError } from "@orpc/server";
-import { and, asc, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  isNull,
+  or,
+  sql,
+} from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 
@@ -343,7 +354,13 @@ export const saleCreateProcedure = saleImpl.create
               gt(PurchaseItemTable.qtyRemaining, 0),
               inArray(PurchaseItemTable.medicineId, medicineIds),
               isNull(PurchaseTable.deletedAt),
-              sql`(${PurchaseItemTable.expiryDate} IS NULL OR ${PurchaseItemTable.expiryDate} >= ${getStartOfToday(new Date(), context.user.timezone)})`
+              or(
+                isNull(PurchaseItemTable.expiryDate),
+                gte(
+                  PurchaseItemTable.expiryDate,
+                  getStartOfToday(new Date(), context.user.timezone)
+                )
+              )
             )
           )
           .orderBy(
