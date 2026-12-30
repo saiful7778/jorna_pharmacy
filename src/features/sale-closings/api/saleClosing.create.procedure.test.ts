@@ -6,6 +6,7 @@ import type { MockDatabaseType } from "#/db/clients/drizzle-client.mock";
 import {
   CompanyPaymentTable,
   CompanyTable,
+  ExpenseTable,
   SaleClosingTable,
   SaleInvoiceTable,
   SaleTable,
@@ -211,7 +212,11 @@ describe("sale closing create procedure", () => {
       buildContext(db)
     );
 
-    expect(data).toEqual({ totalSales: 500, companyPaid: 120 });
+    expect(data).toEqual({
+      totalSales: 500,
+      companyPaid: 120,
+      totalExpenses: 0,
+    });
 
     vi.setSystemTime(new Date("2026-10-30T09:00:00.000Z"));
     await createClosing(db, { totalSales: 500, totalSalary: 50 });
@@ -232,7 +237,63 @@ describe("sale closing create procedure", () => {
       buildContext(db)
     );
 
-    expect(nextPreview).toEqual({ totalSales: 70, companyPaid: 0 });
+    expect(nextPreview).toEqual({
+      totalSales: 70,
+      companyPaid: 0,
+      totalExpenses: 0,
+    });
+  });
+
+  it("previews recorded expenses and rejects expenses below them", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-10-29T10:00:00.000Z"));
+
+    await db.insert(ExpenseTable).values([
+      {
+        category: "electricity",
+        amount: 250,
+        createdAt: new Date("2026-10-29T09:00:00.000Z"),
+      },
+      {
+        category: "snacks",
+        amount: 50,
+        createdAt: new Date("2026-10-29T09:30:00.000Z"),
+      },
+      {
+        category: "packing",
+        amount: 999,
+        createdAt: new Date("2026-10-29T08:00:00.000Z"),
+        deletedAt: new Date("2026-10-29T08:30:00.000Z"),
+      },
+    ]);
+
+    const { data } = await call(
+      saleClosingPreviewProcedure,
+      undefined,
+      buildContext(db)
+    );
+
+    expect(data).toEqual({
+      totalSales: 0,
+      companyPaid: 0,
+      totalExpenses: 300,
+    });
+
+    await expect(
+      createClosing(db, {
+        totalSales: 100,
+        totalSalary: 0,
+        totalExpenses: 200,
+      })
+    ).rejects.toMatchObject({ code: "LESS_THAN_RECORDED_EXPENSES" });
+
+    const result = await createClosing(db, {
+      totalSales: 100,
+      totalSalary: 0,
+      totalExpenses: 350,
+    });
+
+    expect(result.data).toMatchObject({ totalExpenses: 350 });
   });
 
   it("creates a walk-in sale for the extra sales amount and stores totals", async () => {

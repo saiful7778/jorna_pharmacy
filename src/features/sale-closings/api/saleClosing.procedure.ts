@@ -15,6 +15,7 @@ import { BALANCE_EPSILON } from "#/constant";
 import { getApiMessages } from "#/constant/apiMessage";
 import {
   CompanyPaymentTable,
+  ExpenseTable,
   RoleTable,
   SaleClosingTable,
   SaleTable,
@@ -95,10 +96,24 @@ async function getPeriodActivity(
       )
     );
 
+  const [expenses] = await db
+    .select({
+      totalExpenses: sql<number>`COALESCE(SUM(${ExpenseTable.amount}), 0)`,
+    })
+    .from(ExpenseTable)
+    .where(
+      and(
+        isNull(ExpenseTable.deletedAt),
+        gte(ExpenseTable.createdAt, periodStart),
+        lt(ExpenseTable.createdAt, periodEnd)
+      )
+    );
+
   return {
     totalSales: Number(sales?.totalSales ?? 0),
     cashReceived: Number(sales?.cashReceived ?? 0),
     companyPaid: Number(companyPayments?.companyPaid ?? 0),
+    totalExpenses: Number(expenses?.totalExpenses ?? 0),
   };
 }
 
@@ -187,6 +202,7 @@ export const saleClosingPreviewProcedure = saleClosingImpl.preview
     return apiResponse(getApiMessages().SALE_CLOSING.GET_PREVIEW, {
       totalSales: activity.totalSales,
       companyPaid: activity.companyPaid,
+      totalExpenses: activity.totalExpenses,
     });
   });
 
@@ -266,11 +282,16 @@ export const saleClosingCreateProcedure = saleClosingImpl.create
       });
     }
 
+    const totalExpenses = input.totalExpenses ?? 0;
+
+    if (totalExpenses + BALANCE_EPSILON < activity.totalExpenses) {
+      throw errors.LESS_THAN_RECORDED_EXPENSES();
+    }
+
     const extraAmount =
       Math.round((input.totalSales - activity.totalSales) * 100) / 100;
     const remainingAmount = extraAmount > BALANCE_EPSILON ? extraAmount : 0;
     const companyPaid = activity.companyPaid;
-    const totalExpenses = input.totalExpenses ?? 0;
     const totalRemaining = calculateTotalRemaining({
       totalSales: input.totalSales,
       totalExpenses,

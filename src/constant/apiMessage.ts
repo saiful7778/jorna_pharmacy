@@ -149,6 +149,8 @@ export const getApiMessages = () => ({
     LESS_THAN_RECORDED:
       "Total sales cannot be less than the sales already recorded since the last closing.",
     ALREADY_CLOSED_TODAY: "A sale closing has already been recorded today.",
+    LESS_THAN_RECORDED_EXPENSES:
+      "Total expenses cannot be less than the expenses already recorded since the last closing.",
   },
   EXPENSE: {
     GET_ALL: "Expenses loaded successfully.",

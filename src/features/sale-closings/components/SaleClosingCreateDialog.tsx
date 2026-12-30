@@ -78,7 +78,7 @@ function SaleClosingCreateDialog() {
     form.reset({
       totalSales: String(preview.totalSales),
       totalSalary: "",
-      totalExpenses: "0",
+      totalExpenses: String(preview.totalExpenses),
       countedCash: "",
       note: "",
     });
@@ -113,7 +113,7 @@ function SaleClosingCreateDialog() {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogResponsiveContent className="max-w-full rounded-none sm:max-w-5xl sm:rounded-lg">
+      <DialogResponsiveContent className="max-w-full rounded-none sm:max-w-2xl sm:rounded-lg">
         <DialogStickyHeader>
           <DialogTitle>New sale closing</DialogTitle>
           <DialogDescription>
@@ -152,10 +152,11 @@ function SaleClosingCreateDialog() {
                 name="totalExpenses"
                 label="Total expenses"
                 placeholder="Total expenses amount"
+                description="Expenses recorded since the last closing. Increase it to add an untracked expense."
                 type="number"
                 min={0}
                 inputMode="decimal"
-                disabled={isPending}
+                disabled={isPending || isPreviewLoading}
               />
               <InputField
                 control={form.control}

@@ -17,6 +17,10 @@ const saleClosingBaseContract = baseContract.errors({
     status: 409,
     message: getApiMessages().SALE_CLOSING.ALREADY_CLOSED_TODAY,
   },
+  LESS_THAN_RECORDED_EXPENSES: {
+    status: 400,
+    message: getApiMessages().SALE_CLOSING.LESS_THAN_RECORDED_EXPENSES,
+  },
 });
 
 const tags = ["Finance", "Sale Closings"] as const;
@@ -89,6 +93,7 @@ const saleClosingPreviewContract = saleClosingBaseContract
       z.object({
         totalSales: z.number(),
         companyPaid: z.number(),
+        totalExpenses: z.number(),
       })
     )
   );
