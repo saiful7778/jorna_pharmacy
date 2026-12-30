@@ -25,10 +25,20 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiRpcSplatRouteImport } from './routes/api/rpc.$'
 import { Route as DashboardDashboardLayoutIndexRouteImport } from './routes/dashboard/_dashboardLayout/index'
 import { Route as DashboardDashboardLayoutProfileRouteImport } from './routes/dashboard/_dashboardLayout/profile'
+import { Route as DashboardDashboardLayoutSaleClosingsRouteImport } from './routes/dashboard/_dashboardLayout/sale-closings'
 import { Route as DashboardDashboardLayoutadminRolesRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/roles'
+import { Route as DashboardDashboardLayoutCompaniesIndexRouteImport } from './routes/dashboard/_dashboardLayout/companies/index'
+import { Route as DashboardDashboardLayoutCompaniesCompanyIdRouteImport } from './routes/dashboard/_dashboardLayout/companies/$companyId'
+import { Route as DashboardDashboardLayoutCompaniesPaymentsRouteImport } from './routes/dashboard/_dashboardLayout/companies/payments'
+import { Route as DashboardDashboardLayoutCustomersIndexRouteImport } from './routes/dashboard/_dashboardLayout/customers/index'
+import { Route as DashboardDashboardLayoutCustomersCustomerIdRouteImport } from './routes/dashboard/_dashboardLayout/customers/$customerId'
+import { Route as DashboardDashboardLayoutCustomersPaymentsRouteImport } from './routes/dashboard/_dashboardLayout/customers/payments'
+import { Route as DashboardDashboardLayoutMedicinesIndexRouteImport } from './routes/dashboard/_dashboardLayout/medicines/index'
+import { Route as DashboardDashboardLayoutSalesIndexRouteImport } from './routes/dashboard/_dashboardLayout/sales/index'
 import { Route as DashboardDashboardLayoutSettingsSettingsLayoutRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout'
 import { Route as DashboardDashboardLayoutadminUsersIndexRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/users/index'
 import { Route as DashboardDashboardLayoutadminUsersUserIdRouteImport } from './routes/dashboard/_dashboardLayout/(admin)/users/$userId'
+import { Route as DashboardDashboardLayoutCompaniesPurchasesIndexRouteImport } from './routes/dashboard/_dashboardLayout/companies/purchases/index'
 import { Route as DashboardDashboardLayoutSettingsSettingsLayoutIndexRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout/index'
 import { Route as DashboardDashboardLayoutSettingsSettingsLayoutProfileRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout/profile'
 import { Route as DashboardDashboardLayoutSettingsSettingsLayoutSessionsRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout/sessions'
@@ -116,10 +126,64 @@ const DashboardDashboardLayoutProfileRoute =
     path: '/profile',
     getParentRoute: () => DashboardDashboardLayoutRoute,
   } as any)
+const DashboardDashboardLayoutSaleClosingsRoute =
+  DashboardDashboardLayoutSaleClosingsRouteImport.update({
+    id: '/sale-closings',
+    path: '/sale-closings',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
 const DashboardDashboardLayoutadminRolesRoute =
   DashboardDashboardLayoutadminRolesRouteImport.update({
     id: '/(admin)/roles',
     path: '/roles',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutCompaniesIndexRoute =
+  DashboardDashboardLayoutCompaniesIndexRouteImport.update({
+    id: '/companies/',
+    path: '/companies/',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutCompaniesCompanyIdRoute =
+  DashboardDashboardLayoutCompaniesCompanyIdRouteImport.update({
+    id: '/companies/$companyId',
+    path: '/companies/$companyId',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutCompaniesPaymentsRoute =
+  DashboardDashboardLayoutCompaniesPaymentsRouteImport.update({
+    id: '/companies/payments',
+    path: '/companies/payments',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutCustomersIndexRoute =
+  DashboardDashboardLayoutCustomersIndexRouteImport.update({
+    id: '/customers/',
+    path: '/customers/',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutCustomersCustomerIdRoute =
+  DashboardDashboardLayoutCustomersCustomerIdRouteImport.update({
+    id: '/customers/$customerId',
+    path: '/customers/$customerId',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutCustomersPaymentsRoute =
+  DashboardDashboardLayoutCustomersPaymentsRouteImport.update({
+    id: '/customers/payments',
+    path: '/customers/payments',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutMedicinesIndexRoute =
+  DashboardDashboardLayoutMedicinesIndexRouteImport.update({
+    id: '/medicines/',
+    path: '/medicines/',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutSalesIndexRoute =
+  DashboardDashboardLayoutSalesIndexRouteImport.update({
+    id: '/sales/',
+    path: '/sales/',
     getParentRoute: () => DashboardDashboardLayoutRoute,
   } as any)
 const DashboardDashboardLayoutSettingsSettingsLayoutRoute =
@@ -138,6 +202,12 @@ const DashboardDashboardLayoutadminUsersUserIdRoute =
   DashboardDashboardLayoutadminUsersUserIdRouteImport.update({
     id: '/(admin)/users/$userId',
     path: '/users/$userId',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
+const DashboardDashboardLayoutCompaniesPurchasesIndexRoute =
+  DashboardDashboardLayoutCompaniesPurchasesIndexRouteImport.update({
+    id: '/companies/purchases/',
+    path: '/companies/purchases/',
     getParentRoute: () => DashboardDashboardLayoutRoute,
   } as any)
 const DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute =
@@ -181,14 +251,24 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
   '/dashboard/profile': typeof DashboardDashboardLayoutProfileRoute
+  '/dashboard/sale-closings': typeof DashboardDashboardLayoutSaleClosingsRoute
   '/dashboard/': typeof DashboardDashboardLayoutIndexRoute
   '/dashboard/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/companies/$companyId': typeof DashboardDashboardLayoutCompaniesCompanyIdRoute
+  '/dashboard/companies/payments': typeof DashboardDashboardLayoutCompaniesPaymentsRoute
+  '/dashboard/customers/$customerId': typeof DashboardDashboardLayoutCustomersCustomerIdRoute
+  '/dashboard/customers/payments': typeof DashboardDashboardLayoutCustomersPaymentsRoute
   '/dashboard/settings': typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  '/dashboard/companies/': typeof DashboardDashboardLayoutCompaniesIndexRoute
+  '/dashboard/customers/': typeof DashboardDashboardLayoutCustomersIndexRoute
+  '/dashboard/medicines/': typeof DashboardDashboardLayoutMedicinesIndexRoute
+  '/dashboard/sales/': typeof DashboardDashboardLayoutSalesIndexRoute
   '/dashboard/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
   '/dashboard/settings/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
   '/dashboard/settings/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
   '/dashboard/settings/update-password': typeof DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute
   '/dashboard/users/': typeof DashboardDashboardLayoutadminUsersIndexRoute
+  '/dashboard/companies/purchases/': typeof DashboardDashboardLayoutCompaniesPurchasesIndexRoute
   '/dashboard/settings/': typeof DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute
 }
 export interface FileRoutesByTo {
@@ -204,13 +284,23 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
   '/dashboard/profile': typeof DashboardDashboardLayoutProfileRoute
+  '/dashboard/sale-closings': typeof DashboardDashboardLayoutSaleClosingsRoute
   '/dashboard': typeof DashboardDashboardLayoutIndexRoute
   '/dashboard/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/companies/$companyId': typeof DashboardDashboardLayoutCompaniesCompanyIdRoute
+  '/dashboard/companies/payments': typeof DashboardDashboardLayoutCompaniesPaymentsRoute
+  '/dashboard/customers/$customerId': typeof DashboardDashboardLayoutCustomersCustomerIdRoute
+  '/dashboard/customers/payments': typeof DashboardDashboardLayoutCustomersPaymentsRoute
+  '/dashboard/companies': typeof DashboardDashboardLayoutCompaniesIndexRoute
+  '/dashboard/customers': typeof DashboardDashboardLayoutCustomersIndexRoute
+  '/dashboard/medicines': typeof DashboardDashboardLayoutMedicinesIndexRoute
+  '/dashboard/sales': typeof DashboardDashboardLayoutSalesIndexRoute
   '/dashboard/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
   '/dashboard/settings/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
   '/dashboard/settings/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
   '/dashboard/settings/update-password': typeof DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute
   '/dashboard/users': typeof DashboardDashboardLayoutadminUsersIndexRoute
+  '/dashboard/companies/purchases': typeof DashboardDashboardLayoutCompaniesPurchasesIndexRoute
   '/dashboard/settings': typeof DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute
 }
 export interface FileRoutesById {
@@ -230,14 +320,24 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
   '/dashboard/_dashboardLayout/profile': typeof DashboardDashboardLayoutProfileRoute
+  '/dashboard/_dashboardLayout/sale-closings': typeof DashboardDashboardLayoutSaleClosingsRoute
   '/dashboard/_dashboardLayout/': typeof DashboardDashboardLayoutIndexRoute
   '/dashboard/_dashboardLayout/(admin)/roles': typeof DashboardDashboardLayoutadminRolesRoute
+  '/dashboard/_dashboardLayout/companies/$companyId': typeof DashboardDashboardLayoutCompaniesCompanyIdRoute
+  '/dashboard/_dashboardLayout/companies/payments': typeof DashboardDashboardLayoutCompaniesPaymentsRoute
+  '/dashboard/_dashboardLayout/customers/$customerId': typeof DashboardDashboardLayoutCustomersCustomerIdRoute
+  '/dashboard/_dashboardLayout/customers/payments': typeof DashboardDashboardLayoutCustomersPaymentsRoute
   '/dashboard/_dashboardLayout/settings/_settingsLayout': typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  '/dashboard/_dashboardLayout/companies/': typeof DashboardDashboardLayoutCompaniesIndexRoute
+  '/dashboard/_dashboardLayout/customers/': typeof DashboardDashboardLayoutCustomersIndexRoute
+  '/dashboard/_dashboardLayout/medicines/': typeof DashboardDashboardLayoutMedicinesIndexRoute
+  '/dashboard/_dashboardLayout/sales/': typeof DashboardDashboardLayoutSalesIndexRoute
   '/dashboard/_dashboardLayout/(admin)/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
   '/dashboard/_dashboardLayout/settings/_settingsLayout/profile': typeof DashboardDashboardLayoutSettingsSettingsLayoutProfileRoute
   '/dashboard/_dashboardLayout/settings/_settingsLayout/sessions': typeof DashboardDashboardLayoutSettingsSettingsLayoutSessionsRoute
   '/dashboard/_dashboardLayout/settings/_settingsLayout/update-password': typeof DashboardDashboardLayoutSettingsSettingsLayoutUpdatePasswordRoute
   '/dashboard/_dashboardLayout/(admin)/users/': typeof DashboardDashboardLayoutadminUsersIndexRoute
+  '/dashboard/_dashboardLayout/companies/purchases/': typeof DashboardDashboardLayoutCompaniesPurchasesIndexRoute
   '/dashboard/_dashboardLayout/settings/_settingsLayout/': typeof DashboardDashboardLayoutSettingsSettingsLayoutIndexRoute
 }
 export interface FileRouteTypes {
@@ -256,14 +356,24 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/rpc/$'
     | '/dashboard/profile'
+    | '/dashboard/sale-closings'
     | '/dashboard/'
     | '/dashboard/roles'
+    | '/dashboard/companies/$companyId'
+    | '/dashboard/companies/payments'
+    | '/dashboard/customers/$customerId'
+    | '/dashboard/customers/payments'
     | '/dashboard/settings'
+    | '/dashboard/companies/'
+    | '/dashboard/customers/'
+    | '/dashboard/medicines/'
+    | '/dashboard/sales/'
     | '/dashboard/users/$userId'
     | '/dashboard/settings/profile'
     | '/dashboard/settings/sessions'
     | '/dashboard/settings/update-password'
     | '/dashboard/users/'
+    | '/dashboard/companies/purchases/'
     | '/dashboard/settings/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -279,13 +389,23 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/rpc/$'
     | '/dashboard/profile'
+    | '/dashboard/sale-closings'
     | '/dashboard'
     | '/dashboard/roles'
+    | '/dashboard/companies/$companyId'
+    | '/dashboard/companies/payments'
+    | '/dashboard/customers/$customerId'
+    | '/dashboard/customers/payments'
+    | '/dashboard/companies'
+    | '/dashboard/customers'
+    | '/dashboard/medicines'
+    | '/dashboard/sales'
     | '/dashboard/users/$userId'
     | '/dashboard/settings/profile'
     | '/dashboard/settings/sessions'
     | '/dashboard/settings/update-password'
     | '/dashboard/users'
+    | '/dashboard/companies/purchases'
     | '/dashboard/settings'
   id:
     | '__root__'
@@ -304,14 +424,24 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/rpc/$'
     | '/dashboard/_dashboardLayout/profile'
+    | '/dashboard/_dashboardLayout/sale-closings'
     | '/dashboard/_dashboardLayout/'
     | '/dashboard/_dashboardLayout/(admin)/roles'
+    | '/dashboard/_dashboardLayout/companies/$companyId'
+    | '/dashboard/_dashboardLayout/companies/payments'
+    | '/dashboard/_dashboardLayout/customers/$customerId'
+    | '/dashboard/_dashboardLayout/customers/payments'
     | '/dashboard/_dashboardLayout/settings/_settingsLayout'
+    | '/dashboard/_dashboardLayout/companies/'
+    | '/dashboard/_dashboardLayout/customers/'
+    | '/dashboard/_dashboardLayout/medicines/'
+    | '/dashboard/_dashboardLayout/sales/'
     | '/dashboard/_dashboardLayout/(admin)/users/$userId'
     | '/dashboard/_dashboardLayout/settings/_settingsLayout/profile'
     | '/dashboard/_dashboardLayout/settings/_settingsLayout/sessions'
     | '/dashboard/_dashboardLayout/settings/_settingsLayout/update-password'
     | '/dashboard/_dashboardLayout/(admin)/users/'
+    | '/dashboard/_dashboardLayout/companies/purchases/'
     | '/dashboard/_dashboardLayout/settings/_settingsLayout/'
   fileRoutesById: FileRoutesById
 }
@@ -440,11 +570,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardDashboardLayoutProfileRouteImport
       parentRoute: typeof DashboardDashboardLayoutRoute
     }
+    '/dashboard/_dashboardLayout/sale-closings': {
+      id: '/dashboard/_dashboardLayout/sale-closings'
+      path: '/sale-closings'
+      fullPath: '/dashboard/sale-closings'
+      preLoaderRoute: typeof DashboardDashboardLayoutSaleClosingsRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
     '/dashboard/_dashboardLayout/(admin)/roles': {
       id: '/dashboard/_dashboardLayout/(admin)/roles'
       path: '/roles'
       fullPath: '/dashboard/roles'
       preLoaderRoute: typeof DashboardDashboardLayoutadminRolesRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/companies/': {
+      id: '/dashboard/_dashboardLayout/companies/'
+      path: '/companies'
+      fullPath: '/dashboard/companies/'
+      preLoaderRoute: typeof DashboardDashboardLayoutCompaniesIndexRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/companies/$companyId': {
+      id: '/dashboard/_dashboardLayout/companies/$companyId'
+      path: '/companies/$companyId'
+      fullPath: '/dashboard/companies/$companyId'
+      preLoaderRoute: typeof DashboardDashboardLayoutCompaniesCompanyIdRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/companies/payments': {
+      id: '/dashboard/_dashboardLayout/companies/payments'
+      path: '/companies/payments'
+      fullPath: '/dashboard/companies/payments'
+      preLoaderRoute: typeof DashboardDashboardLayoutCompaniesPaymentsRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/customers/': {
+      id: '/dashboard/_dashboardLayout/customers/'
+      path: '/customers'
+      fullPath: '/dashboard/customers/'
+      preLoaderRoute: typeof DashboardDashboardLayoutCustomersIndexRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/customers/$customerId': {
+      id: '/dashboard/_dashboardLayout/customers/$customerId'
+      path: '/customers/$customerId'
+      fullPath: '/dashboard/customers/$customerId'
+      preLoaderRoute: typeof DashboardDashboardLayoutCustomersCustomerIdRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/customers/payments': {
+      id: '/dashboard/_dashboardLayout/customers/payments'
+      path: '/customers/payments'
+      fullPath: '/dashboard/customers/payments'
+      preLoaderRoute: typeof DashboardDashboardLayoutCustomersPaymentsRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/medicines/': {
+      id: '/dashboard/_dashboardLayout/medicines/'
+      path: '/medicines'
+      fullPath: '/dashboard/medicines/'
+      preLoaderRoute: typeof DashboardDashboardLayoutMedicinesIndexRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/sales/': {
+      id: '/dashboard/_dashboardLayout/sales/'
+      path: '/sales'
+      fullPath: '/dashboard/sales/'
+      preLoaderRoute: typeof DashboardDashboardLayoutSalesIndexRouteImport
       parentRoute: typeof DashboardDashboardLayoutRoute
     }
     '/dashboard/_dashboardLayout/settings/_settingsLayout': {
@@ -466,6 +659,13 @@ declare module '@tanstack/react-router' {
       path: '/users/$userId'
       fullPath: '/dashboard/users/$userId'
       preLoaderRoute: typeof DashboardDashboardLayoutadminUsersUserIdRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
+    '/dashboard/_dashboardLayout/companies/purchases/': {
+      id: '/dashboard/_dashboardLayout/companies/purchases/'
+      path: '/companies/purchases'
+      fullPath: '/dashboard/companies/purchases/'
+      preLoaderRoute: typeof DashboardDashboardLayoutCompaniesPurchasesIndexRouteImport
       parentRoute: typeof DashboardDashboardLayoutRoute
     }
     '/dashboard/_dashboardLayout/settings/_settingsLayout/': {
@@ -557,25 +757,55 @@ const DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren =
 
 interface DashboardDashboardLayoutRouteChildren {
   DashboardDashboardLayoutProfileRoute: typeof DashboardDashboardLayoutProfileRoute
+  DashboardDashboardLayoutSaleClosingsRoute: typeof DashboardDashboardLayoutSaleClosingsRoute
   DashboardDashboardLayoutIndexRoute: typeof DashboardDashboardLayoutIndexRoute
   DashboardDashboardLayoutadminRolesRoute: typeof DashboardDashboardLayoutadminRolesRoute
+  DashboardDashboardLayoutCompaniesCompanyIdRoute: typeof DashboardDashboardLayoutCompaniesCompanyIdRoute
+  DashboardDashboardLayoutCompaniesPaymentsRoute: typeof DashboardDashboardLayoutCompaniesPaymentsRoute
+  DashboardDashboardLayoutCustomersCustomerIdRoute: typeof DashboardDashboardLayoutCustomersCustomerIdRoute
+  DashboardDashboardLayoutCustomersPaymentsRoute: typeof DashboardDashboardLayoutCustomersPaymentsRoute
   DashboardDashboardLayoutSettingsSettingsLayoutRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
+  DashboardDashboardLayoutCompaniesIndexRoute: typeof DashboardDashboardLayoutCompaniesIndexRoute
+  DashboardDashboardLayoutCustomersIndexRoute: typeof DashboardDashboardLayoutCustomersIndexRoute
+  DashboardDashboardLayoutMedicinesIndexRoute: typeof DashboardDashboardLayoutMedicinesIndexRoute
+  DashboardDashboardLayoutSalesIndexRoute: typeof DashboardDashboardLayoutSalesIndexRoute
   DashboardDashboardLayoutadminUsersUserIdRoute: typeof DashboardDashboardLayoutadminUsersUserIdRoute
   DashboardDashboardLayoutadminUsersIndexRoute: typeof DashboardDashboardLayoutadminUsersIndexRoute
+  DashboardDashboardLayoutCompaniesPurchasesIndexRoute: typeof DashboardDashboardLayoutCompaniesPurchasesIndexRoute
 }
 
 const DashboardDashboardLayoutRouteChildren: DashboardDashboardLayoutRouteChildren =
   {
     DashboardDashboardLayoutProfileRoute: DashboardDashboardLayoutProfileRoute,
+    DashboardDashboardLayoutSaleClosingsRoute:
+      DashboardDashboardLayoutSaleClosingsRoute,
     DashboardDashboardLayoutIndexRoute: DashboardDashboardLayoutIndexRoute,
     DashboardDashboardLayoutadminRolesRoute:
       DashboardDashboardLayoutadminRolesRoute,
+    DashboardDashboardLayoutCompaniesCompanyIdRoute:
+      DashboardDashboardLayoutCompaniesCompanyIdRoute,
+    DashboardDashboardLayoutCompaniesPaymentsRoute:
+      DashboardDashboardLayoutCompaniesPaymentsRoute,
+    DashboardDashboardLayoutCustomersCustomerIdRoute:
+      DashboardDashboardLayoutCustomersCustomerIdRoute,
+    DashboardDashboardLayoutCustomersPaymentsRoute:
+      DashboardDashboardLayoutCustomersPaymentsRoute,
     DashboardDashboardLayoutSettingsSettingsLayoutRoute:
       DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren,
+    DashboardDashboardLayoutCompaniesIndexRoute:
+      DashboardDashboardLayoutCompaniesIndexRoute,
+    DashboardDashboardLayoutCustomersIndexRoute:
+      DashboardDashboardLayoutCustomersIndexRoute,
+    DashboardDashboardLayoutMedicinesIndexRoute:
+      DashboardDashboardLayoutMedicinesIndexRoute,
+    DashboardDashboardLayoutSalesIndexRoute:
+      DashboardDashboardLayoutSalesIndexRoute,
     DashboardDashboardLayoutadminUsersUserIdRoute:
       DashboardDashboardLayoutadminUsersUserIdRoute,
     DashboardDashboardLayoutadminUsersIndexRoute:
       DashboardDashboardLayoutadminUsersIndexRoute,
+    DashboardDashboardLayoutCompaniesPurchasesIndexRoute:
+      DashboardDashboardLayoutCompaniesPurchasesIndexRoute,
   }
 
 const DashboardDashboardLayoutRouteWithChildren =
