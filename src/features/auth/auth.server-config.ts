@@ -31,7 +31,10 @@ import { parseUserAgent } from "#/utils/device-fingerprint";
 import { getIp } from "#/utils/getIp";
 
 import { systemAc, systemRoles } from "./access-control";
-import { assertPasswordPolicy } from "./passwordPolicy";
+import {
+  assertPasswordPolicy,
+  shouldEnforcePasswordPolicy,
+} from "./passwordPolicy";
 
 async function createUserEvent(database: DatabaseType, value: InsertUserEvent) {
   return await database.insert(UserEventTable).values(value);
@@ -185,7 +188,10 @@ export function createAuth(config: AuthConfig) {
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
         const password = ctx.body?.password ?? ctx.body?.newPassword;
-        if (typeof password === "string") {
+        if (
+          typeof password === "string" &&
+          shouldEnforcePasswordPolicy(ctx.path)
+        ) {
           assertPasswordPolicy(password);
         }
       }),
@@ -414,7 +420,10 @@ export function createAuth(config: AuthConfig) {
         ac: systemAc,
         roles: systemRoles,
         defaultRole: RoleEnumSchema.enum.USER,
-        adminRoles: [RoleEnumSchema.enum.ADMIN],
+        adminRoles: [
+          RoleEnumSchema.enum.ADMIN,
+          RoleEnumSchema.enum.SUPER_ADMIN,
+        ],
         defaultBanExpiresIn: 60 * 60 * 24 * 10, // 10 day
         bannedUserMessage: "Your account is currently banned",
       }),

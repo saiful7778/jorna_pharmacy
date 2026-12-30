@@ -8,6 +8,17 @@ const passwordSchema = passwordField({
   restrict: env.VITE_ENVIRONMENT === "production",
 });
 
+const PASSWORD_SETTING_PATHS = [
+  "/sign-up",
+  "/reset-password",
+  "/change-password",
+  "/set-password",
+];
+
+export function shouldEnforcePasswordPolicy(path: string) {
+  return PASSWORD_SETTING_PATHS.some((prefix) => path.startsWith(prefix));
+}
+
 export function assertPasswordPolicy(value: unknown) {
   const result = passwordSchema.safeParse(value);
 

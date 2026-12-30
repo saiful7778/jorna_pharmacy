@@ -1,6 +1,28 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { assertPasswordPolicy as AssertPasswordPolicy } from "./passwordPolicy";
+import type {
+  assertPasswordPolicy as AssertPasswordPolicy,
+  shouldEnforcePasswordPolicy as ShouldEnforcePasswordPolicy,
+} from "./passwordPolicy";
+
+describe("shouldEnforcePasswordPolicy", () => {
+  let shouldEnforcePasswordPolicy: typeof ShouldEnforcePasswordPolicy;
+
+  beforeEach(async () => {
+    ({ shouldEnforcePasswordPolicy } = await import("./passwordPolicy"));
+  });
+
+  it("enforces the policy when a password is being set", () => {
+    expect(shouldEnforcePasswordPolicy("/sign-up/email")).toBe(true);
+    expect(shouldEnforcePasswordPolicy("/reset-password")).toBe(true);
+    expect(shouldEnforcePasswordPolicy("/change-password")).toBe(true);
+    expect(shouldEnforcePasswordPolicy("/set-password")).toBe(true);
+  });
+
+  it("does not enforce the policy when signing in", () => {
+    expect(shouldEnforcePasswordPolicy("/sign-in/email")).toBe(false);
+  });
+});
 
 describe("assertPasswordPolicy in production", () => {
   let assertPasswordPolicy: typeof AssertPasswordPolicy;

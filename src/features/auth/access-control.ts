@@ -9,12 +9,8 @@ const statement = {
 
 export const systemAc = createAccessControl(statement);
 
-export const systemRoles = {
-  [RoleEnumSchema.enum.USER]: systemAc.newRole({
-    user: ["get", "update"],
-    session: ["list", "revoke"],
-  }),
-  [RoleEnumSchema.enum.ADMIN]: systemAc.newRole({
+const adminRole = () =>
+  systemAc.newRole({
     user: [
       "create",
       "list",
@@ -28,7 +24,15 @@ export const systemRoles = {
       "update",
     ],
     session: ["list", "revoke", "delete"],
+  });
+
+export const systemRoles = {
+  [RoleEnumSchema.enum.USER]: systemAc.newRole({
+    user: ["get", "update"],
+    session: ["list", "revoke"],
   }),
+  [RoleEnumSchema.enum.ADMIN]: adminRole(),
+  [RoleEnumSchema.enum.SUPER_ADMIN]: adminRole(),
 };
 
 export type SystemPermissionStatement = typeof statement;
