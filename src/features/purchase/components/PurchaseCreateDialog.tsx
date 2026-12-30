@@ -308,8 +308,23 @@ export function PurchaseCreateDialog({ companyId }: { companyId?: string }) {
                     />
                   </div>
 
-                  <div className="border-r p-2">
+                  <div className="flex items-center justify-between gap-2 border-r p-2">
                     <Label>Paid amount</Label>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="link"
+                      className="h-auto p-0 text-xs"
+                      onClick={() =>
+                        setValue("paidAmount", String(totalAmount), {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      }
+                      disabled={isPending || totalAmount <= 0}
+                    >
+                      Paid Full
+                    </Button>
                   </div>
                   <div>
                     <InputField
@@ -381,9 +396,7 @@ function PurchaseMedicineItems({
       <GridTable>
         <GridTableHeader>
           <GridTableRow>
-            <GridTableHead span={1}>
-              <Label>NO#</Label>
-            </GridTableHead>
+            <GridTableHead span={1}></GridTableHead>
             <GridTableHead span={4}>
               <Label>Medicine</Label>
             </GridTableHead>
@@ -459,6 +472,7 @@ function PurchaseMedicineItems({
                       type="button"
                       size="icon"
                       variant="destructive"
+                      className="rounded-none"
                       onClick={() => remove(idx)}
                       disabled={isPending}
                     >
@@ -534,7 +548,7 @@ function PurchaseMedicineAddRow({
       <GridTable>
         <GridTableBody>
           <GridTableRow className="items-start">
-            <GridTableCell span={6} className="min-w-0">
+            <GridTableCell span={5} className="min-w-0">
               <MedicineSearchableInputField
                 control={control}
                 showAddon={false}
@@ -548,7 +562,7 @@ function PurchaseMedicineAddRow({
                 disabled={isPending}
               />
             </GridTableCell>
-            <GridTableCell span={2} className="min-w-0">
+            <GridTableCell span={3} className="min-w-0">
               <InputField
                 control={control}
                 name="qtyPurchased"
@@ -599,7 +613,7 @@ function PurchaseMedicineAddRow({
                   disabled={isPending}
                 />
               </GridTableCell>
-              <GridTableCell span={3} className="min-w-0">
+              <GridTableCell span={2} className="min-w-0">
                 <InputField
                   control={control}
                   name="strength"
@@ -619,7 +633,7 @@ function PurchaseMedicineAddRow({
                   disabled={isPending}
                 />
               </GridTableCell>
-              <GridTableCell span={3} className="min-w-0">
+              <GridTableCell span={4} className="min-w-0">
                 <DateTimePickerField
                   control={control}
                   name="expiryDate"

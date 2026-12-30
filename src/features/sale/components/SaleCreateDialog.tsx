@@ -287,8 +287,23 @@ export function SaleCreateDialog({ customerId }: { customerId?: string }) {
                     />
                   </div>
 
-                  <div className="border-r p-2">
+                  <div className="flex items-center justify-between gap-2 border-r p-2">
                     <Label>Paid amount</Label>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="link"
+                      className="h-auto p-0 text-xs"
+                      onClick={() =>
+                        setValue("paidAmount", String(totalAmount), {
+                          shouldDirty: true,
+                          shouldValidate: true,
+                        })
+                      }
+                      disabled={isPending || totalAmount <= 0}
+                    >
+                      Paid Full
+                    </Button>
                   </div>
                   <div>
                     <InputField
@@ -360,9 +375,7 @@ function SaleMedicineItems({
         <GridTable>
           <GridTableHeader>
             <GridTableRow>
-              <GridTableHead span={1}>
-                <Label>NO#</Label>
-              </GridTableHead>
+              <GridTableHead span={1}></GridTableHead>
               <GridTableHead span={4}>
                 <Label>Medicine</Label>
               </GridTableHead>
@@ -425,6 +438,7 @@ function SaleMedicineItems({
                       variant="destructive"
                       onClick={() => remove(idx)}
                       disabled={isPending}
+                      className="rounded-none"
                     >
                       <Trash />
                       <span className="sr-only">remove item</span>
@@ -493,7 +507,7 @@ function SaleMedicineAddRow({
       <GridTable>
         <GridTableBody>
           <GridTableRow className="items-start">
-            <GridTableCell span={6} className="min-w-0">
+            <GridTableCell span={5} className="min-w-0">
               <MedicineSearchableInputField
                 control={control}
                 showAddon={false}
@@ -503,6 +517,7 @@ function SaleMedicineAddRow({
                 onOptionSelect={onMedicineSelect}
                 requiredField
                 defaultOpen
+                showError={false}
                 disabled={isPending}
               />
             </GridTableCell>
@@ -531,13 +546,14 @@ function SaleMedicineAddRow({
                 disabled={isPending}
               />
             </GridTableCell>
-            <GridTableCell span={2} className="min-w-0">
+            <GridTableCell span={3} className="min-w-0">
               <InputField
                 control={control}
                 name="quantity"
                 className="rounded-none border-none"
                 placeholder="Quantity"
                 requiredField
+                showError={false}
                 disabled={isPending}
               />
             </GridTableCell>
