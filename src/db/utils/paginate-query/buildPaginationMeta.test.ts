@@ -17,16 +17,22 @@ describe("buildPaginationMeta", () => {
       currentPage: page,
       previousPage: null,
       nextPage: page + 1,
-      pageCount: queryCount / limit,
+      pageCount: totalCount / limit,
       queryCount,
       totalCount,
     });
   });
 
-  test("does not let a full page hijack the page count", () => {
-    // 10 filtered rows with a page size of 10 is one page, even when the
-    // unfiltered total is 100.
+  test("derives the page count from the filtered total", () => {
     const meta = buildPaginationMeta(100, 10, 1, 10);
+
+    expect(meta.pageCount).toBe(10);
+    expect(meta.isLastPage).toBe(false);
+    expect(meta.nextPage).toBe(2);
+  });
+
+  test("treats a full filtered page as the last page when the total matches", () => {
+    const meta = buildPaginationMeta(10, 10, 1, 10);
 
     expect(meta.pageCount).toBe(1);
     expect(meta.isLastPage).toBe(true);

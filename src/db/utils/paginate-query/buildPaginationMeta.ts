@@ -9,7 +9,7 @@ export function buildPaginationMeta(
   page: number,
   perPage: number
 ): PaginationMeta {
-  const pageCount = Math.ceil(queryCount / Math.max(1, perPage));
+  const pageCount = Math.ceil(totalCount / Math.max(1, perPage));
 
   return {
     currentPage: page,
