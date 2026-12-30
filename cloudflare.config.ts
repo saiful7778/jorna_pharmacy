@@ -29,9 +29,7 @@ export default defineConfig((ctx) => {
               "https://web.jorna-pharmacy.workers.dev"
             ),
             LOG_LEVEL: bindings.text("warn"),
-            VITE_SUPPORT_MAIL: bindings.text(
-              "milon.chandra.dey.92@gmail.com"
-            ),
+            VITE_SUPPORT_MAIL: bindings.text("milon.chandra.dey.92@gmail.com"),
             VITE_SYSTEM_MAIL: bindings.text("milon.chandra.dey.92@gmail.com"),
             MAIL_USER: bindings.text("milon.chandra.dey.92@gmail.com"),
             MAIL_PASS: bindings.secret(),
@@ -42,7 +40,7 @@ export default defineConfig((ctx) => {
             TRUSTED_ORIGINS: bindings.text(
               "https://web.jorna-pharmacy.workers.dev"
             ),
-            DOMAIN: bindings.text("jorna-pharmacy.workers.dev"),
+            DOMAIN: bindings.text("web.jorna-pharmacy.workers.dev"),
             DB: bindings.d1({
               name: "jornapharmacy-db",
               id: "ab3d3c70-07b0-47e4-991e-2a9460e069a3",
@@ -91,9 +89,7 @@ export default defineConfig((ctx) => {
               "https://web-staging.jorna-pharmacy.workers.dev"
             ),
             LOG_LEVEL: bindings.text("info"),
-            VITE_SUPPORT_MAIL: bindings.text(
-              "milon.chandra.dey.92@gmail.com"
-            ),
+            VITE_SUPPORT_MAIL: bindings.text("milon.chandra.dey.92@gmail.com"),
             VITE_SYSTEM_MAIL: bindings.text("milon.chandra.dey.92@gmail.com"),
             MAIL_USER: bindings.text("milon.chandra.dey.92@gmail.com"),
             MAIL_PASS: bindings.secret(),
@@ -104,7 +100,7 @@ export default defineConfig((ctx) => {
             TRUSTED_ORIGINS: bindings.text(
               "https://web-staging.jorna-pharmacy.workers.dev"
             ),
-            DOMAIN: bindings.text("jorna-pharmacy.workers.dev"),
+            DOMAIN: bindings.text("web-staging.jorna-pharmacy.workers.dev"),
             DB: bindings.d1({
               name: "jornapharmacy-db-stage",
               id: "01c002c3-f105-4444-9746-e4783c033335",
@@ -151,9 +147,7 @@ export default defineConfig((ctx) => {
             VITE_ENVIRONMENT: bindings.text("development"),
             VITE_SITE_URL: bindings.text("http://localhost:3000"),
             LOG_LEVEL: bindings.text("info"),
-            VITE_SUPPORT_MAIL: bindings.text(
-              "milon.chandra.dey.92@gmail.com"
-            ),
+            VITE_SUPPORT_MAIL: bindings.text("milon.chandra.dey.92@gmail.com"),
             VITE_SYSTEM_MAIL: bindings.text("milon.chandra.dey.92@gmail.com"),
             MAIL_USER: bindings.text("milon.chandra.dey.92@gmail.com"),
             MAIL_PASS: bindings.secret(),
