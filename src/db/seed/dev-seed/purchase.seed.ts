@@ -95,22 +95,22 @@ export async function seedPurchases(
         } satisfies typeof PurchaseItemTable.$inferInsert;
       });
 
-    const subtotal = items.reduce(
+    const subtotalAmount = items.reduce(
       (sum, item) => sum + item.qtyPurchased * item.costPerUnit,
       0
     );
-    const discount = faker.number.int({
+    const discountAmount = faker.number.int({
       min: 0,
-      max: Math.floor(subtotal * 0.02),
+      max: Math.floor(subtotalAmount * 0.02),
     });
-    const totalAmount = subtotal - discount;
+    const totalAmount = subtotalAmount - discountAmount;
 
     purchasesData.push({
       id: purchaseId,
       companyId: company.id,
       companyInvoiceNo,
-      subtotal,
-      discount,
+      subtotalAmount,
+      discountAmount,
       totalAmount,
       paidAmount: faker.datatype.boolean(0.8)
         ? totalAmount

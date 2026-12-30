@@ -1,0 +1,1 @@
+ALTER TABLE `sale_closings` ADD `total_remaining` real DEFAULT 0 NOT NULL;

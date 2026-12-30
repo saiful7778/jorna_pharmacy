@@ -35,6 +35,7 @@ export const SaleClosingTable = sqliteTable(
     cashReceived: db_money("cash_received").notNull(),
     totalExpenses: db_money("total_expenses").notNull().default(0),
     totalSalary: db_money("total_salary").notNull(),
+    totalRemaining: db_money("total_remaining").notNull().default(0),
     countedCash: db_money("counted_cash"), // physically counted in drawer
     closedBy: text("closed_by"),
     note: text("note"),

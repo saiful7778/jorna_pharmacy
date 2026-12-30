@@ -82,6 +82,7 @@ export async function seedSaleClosings(
       cashReceived,
       totalExpenses,
       totalSalary,
+      totalRemaining: totalSales - totalExpenses - totalSalary - companyPaid,
       countedCash,
       closedBy: faker.helpers.arrayElement(users).id,
       note: faker.datatype.boolean(NOTE_PROBABILITY)

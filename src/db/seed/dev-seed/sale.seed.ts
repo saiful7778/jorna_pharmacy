@@ -107,12 +107,12 @@ export async function seedSales(
       faker.datatype.boolean(WALK_IN_PROBABILITY)
         ? null
         : faker.helpers.arrayElement(activeCustomers);
-    const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
-    const discount = faker.number.int({
+    const subtotalAmount = lines.reduce((sum, line) => sum + line.lineTotal, 0);
+    const discountAmount = faker.number.int({
       min: 0,
-      max: Math.floor(subtotal * 0.05),
+      max: Math.floor(subtotalAmount * 0.05),
     });
-    const totalAmount = subtotal - discount;
+    const totalAmount = subtotalAmount - discountAmount;
 
     // Walk-in sales must be paid in full (see sale_walkInPaid_chk)
     const paidAmount =
@@ -131,8 +131,8 @@ export async function seedSales(
       id: saleId,
       invoiceId,
       customerId: customer?.id ?? null,
-      subtotal,
-      discount,
+      subtotalAmount,
+      discountAmount,
       totalAmount,
       paidAmount,
       createdBy: faker.helpers.arrayElement(users).id,
