@@ -3,7 +3,7 @@ import { format } from "date-fns";
 import { DataTableColumnHeader } from "#/components/data-table/data-table-column-header";
 import { Badge } from "#/components/ui/badge";
 import { UserAvatar } from "#/components/UserAvatar";
-import type { ColumnType } from "#/types/data-table";
+import type { ColumnDef } from "#/types/data-table";
 import { formatEnumValue } from "#/utils/formatEnum";
 
 import type { ListUserContractType } from "../../api/user.contract";
@@ -13,7 +13,7 @@ import { UserTableRowAction } from "./UserTableRowAction";
 type UserTableRowDataType =
   ListUserContractType["output"]["data"]["data"][number];
 
-export const userTableColumn: ColumnType<UserTableRowDataType> = [
+export const userTableColumn: Array<ColumnDef<UserTableRowDataType>> = [
   {
     id: "name",
     accessorKey: "name",

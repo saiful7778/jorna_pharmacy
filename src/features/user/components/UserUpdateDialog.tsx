@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+import { Atom, useAtom } from "@effect-atom/atom-react";
 import { Pen } from "lucide-react";
 
 import { Button } from "#/components/ui/button";
@@ -23,12 +22,17 @@ import type { ListUserContractType } from "../api/user.contract";
 import { UserBannedForm } from "./forms/UserBannedForm";
 import { UserRoleUpdateForm } from "./forms/UserRoleUpdateForm";
 
+// eslint-disable-next-line react-refresh/only-export-components
+export const openUserUpdateDialog = Atom.family((_userId: string) =>
+  Atom.make(false)
+);
+
 export function UserUpdateDialog({
   userData,
 }: {
   userData: ListUserContractType["output"]["data"]["data"][number];
 }) {
-  const [open, setOpen] = useState<boolean>(false);
+  const [open, setOpen] = useAtom(openUserUpdateDialog(userData.id));
   const authUser = useAuthStore((state) => state.user);
 
   return (

@@ -3,12 +3,6 @@ import z from "zod";
 import { RoleEnumSchema } from "#/db/schemas/enums/zod-db-enums";
 import { emailField } from "#/lib/zod-schemas/baseZodSchema";
 
-export const userUpdateSchema = z.object({
-  displayRole: z.string().nullable(),
-  role: RoleEnumSchema,
-});
-export type UserUpdateType = z.infer<typeof userUpdateSchema>;
-
 export const roleUpdateSchema = z.object({
   userId: z.uuid(),
   roleName: RoleEnumSchema,

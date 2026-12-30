@@ -26,7 +26,6 @@ import { getAuth } from "#/features/auth/auth.server";
 import {
   authMiddleware,
   userPermissionMiddleware,
-  userRoleMiddleware,
 } from "#/oRPC/middleware/auth.middleware";
 import { errorMiddleware } from "#/oRPC/middleware/error.middleware";
 import type { ORPCContext } from "#/types/orpc.types";
@@ -67,8 +66,13 @@ export const listUserProcedure = userImpl.list
       .groupBy(UserSessionTable.userId)
       .as("last_login_sq");
 
-    const [totalCount, users] = await Promise.all([
-      context.db.$count(UserTable),
+    const [totalCountResult, users] = await Promise.all([
+      context.db
+        .select({ count: countDistinct(UserTable.id) })
+        .from(UserTable)
+        .innerJoin(UserRoleTable, eq(UserRoleTable.userId, UserTable.id))
+        .innerJoin(RoleTable, eq(UserRoleTable.roleId, RoleTable.id))
+        .where(where),
       context.db
         .select({
           id: UserTable.id,
@@ -99,7 +103,12 @@ export const listUserProcedure = userImpl.list
         .offset(offset),
     ]);
 
-    const meta = buildPaginationMeta(totalCount, users.length, page, limit);
+    const meta = buildPaginationMeta(
+      Number(totalCountResult[0]?.count ?? 0),
+      users.length,
+      page,
+      limit
+    );
 
     return apiResponse(getApiMessages().USER.GET_ALL, { meta, data: users });
   });
@@ -114,7 +123,12 @@ function calcGrowth(previous: number, current: number): number | null {
 }
 
 export const userStatsProcedure = userImpl.stats
-  .use(userRoleMiddleware(["ADMIN"]))
+  .use(
+    userPermissionMiddleware([
+      { level: "system", resource: "user", action: "list" },
+      { level: "system", resource: "user", action: "manage" },
+    ])
+  )
   .handler(async ({ context }) => {
     const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
 
@@ -273,16 +287,21 @@ export const updateUserRoleProcedure = userImpl.updateRole
       });
     }
 
-    await context.db
-      .delete(UserRoleTable)
-      .where(eq(UserRoleTable.userId, existUser.id));
-
-    await context.db.insert(UserRoleTable).values(
-      roles.map((role) => ({
-        userId: existUser.id,
-        roleId: role.id,
-      }))
-    );
+    await context.db.batch([
+      context.db
+        .delete(UserRoleTable)
+        .where(eq(UserRoleTable.userId, existUser.id)),
+      context.db.insert(UserRoleTable).values(
+        roles.map((role) => ({
+          userId: existUser.id,
+          roleId: role.id,
+        }))
+      ),
+      context.db
+        .update(UserTable)
+        .set({ role: input.roleName })
+        .where(eq(UserTable.id, existUser.id)),
+    ]);
 
     return apiResponse(getApiMessages().USER.UPDATE, null);
   });
