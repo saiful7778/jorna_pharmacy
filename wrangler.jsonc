@@ -121,7 +121,7 @@
         {
           "binding": "DB",
           "database_name": "jornapharmacy-db",
-          "database_id": "a81bfd70-80e0-436a-ad06-61fb39cf2517",
+          "database_id": "ab3d3c70-07b0-47e4-991e-2a9460e069a3",
           "migrations_dir": "migrations",
           "migrations_table": "d1_migrations",
           "remote": true,

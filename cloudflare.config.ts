@@ -45,7 +45,7 @@ export default defineConfig((ctx) => {
             DOMAIN: bindings.text("jorna-pharmacy.workers.dev"),
             DB: bindings.d1({
               name: "jornapharmacy-db",
-              id: "a81bfd70-80e0-436a-ad06-61fb39cf2517",
+              id: "ab3d3c70-07b0-47e4-991e-2a9460e069a3",
               dev: {
                 remote: false,
               },

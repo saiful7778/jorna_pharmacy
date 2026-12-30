@@ -147,7 +147,7 @@ pnpm db:seed:local      # seed local data
 
 | Environment | Worker        | URL                                              | D1 database                                                       |
 | ----------- | ------------- | ------------------------------------------------ | ----------------------------------------------------------------- |
-| Production  | `web`         | `https://web.jorna-pharmacy.workers.dev`         | `jornapharmacy-db` (`a81bfd70-80e0-436a-ad06-61fb39cf2517`)       |
+| Production  | `web`         | `https://web.jorna-pharmacy.workers.dev`         | `jornapharmacy-db` (`ab3d3c70-07b0-47e4-991e-2a9460e069a3`)       |
 | Staging     | `web-staging` | `https://web-staging.jorna-pharmacy.workers.dev` | `jornapharmacy-db-stage` (`01c002c3-f105-4444-9746-e4783c033335`) |
 | Local       | `web`         | `http://localhost:3000`                          | `jornapharmacy-db-local`                                          |
 
