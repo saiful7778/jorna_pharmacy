@@ -5,6 +5,7 @@ import { seedRoles } from "../roles.seed";
 import { seedDbClient } from "../seed-db.client";
 import { seedCompanies, seedCompanyPayments } from "./company.seed";
 import { seedCustomerPayments, seedCustomers } from "./customer.seed";
+import { seedExpenses } from "./expense.seed";
 import { seedMedicines } from "./medicine.seed";
 import { seedPurchaseReturns, seedPurchases } from "./purchase.seed";
 import { seedSales } from "./sale.seed";
@@ -50,6 +51,7 @@ async function main() {
     });
     await seedCustomerPayments(db, { customers, sales, users });
     const saleClosings = await seedSaleClosings(db, { sales, users });
+    const expenses = await seedExpenses(db, { users });
 
     const { purchaseReturns } = await seedPurchaseReturns(db, {
       purchases,
@@ -72,6 +74,7 @@ async function main() {
     console.log(`Sales: ${sales.length}`);
     console.log(`Sale items: ${saleItems.length}`);
     console.log(`Sale closings: ${saleClosings.length}`);
+    console.log(`Expenses: ${expenses.length}`);
 
     console.log("\n🎉 Seed completed successfully!");
   } finally {

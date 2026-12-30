@@ -518,6 +518,44 @@ const systemPermissions: Array<CreatePermissionType> = [
     action: "manage",
     description: "Full access to manage sale closings",
   },
+
+  // Expense
+  {
+    level: "system",
+    resource: "expense",
+    action: "create",
+    description: "Record new expenses",
+  },
+  {
+    level: "system",
+    resource: "expense",
+    action: "read",
+    description: "View a specific expense",
+  },
+  {
+    level: "system",
+    resource: "expense",
+    action: "list",
+    description: "List expenses with filters and pagination",
+  },
+  {
+    level: "system",
+    resource: "expense",
+    action: "update",
+    description: "Edit expense entries",
+  },
+  {
+    level: "system",
+    resource: "expense",
+    action: "delete",
+    description: "Delete expense entries",
+  },
+  {
+    level: "system",
+    resource: "expense",
+    action: "manage",
+    description: "Full access to manage expenses",
+  },
 ];
 
 export const permissionsData: Array<CreatePermissionType> = [

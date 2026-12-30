@@ -1,6 +1,7 @@
 export * from "./company";
 export * from "./customer";
 export * from "./email";
+export * from "./expense.table";
 export * from "./medicine";
 export * from "./notification";
 export * from "./purchase";

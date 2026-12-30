@@ -51,6 +51,13 @@ export const sidebarMenuLinks: Array<SidebarGroupMenuLinkType> = [
         permissions: manageOrList("sale_closing"),
         icon: <Landmark />,
       },
+      {
+        title: "Expenses",
+        path: "/dashboard/expenses",
+        pathRegex: /^\/dashboard\/expenses\/?$/,
+        permissions: manageOrList("expense"),
+        icon: <Receipt />,
+      },
     ],
   },
   {

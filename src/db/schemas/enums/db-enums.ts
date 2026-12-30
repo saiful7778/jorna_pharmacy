@@ -5,6 +5,7 @@ import {
   EMAIL_EVENT_TYPE,
   EMAIL_RECIPIENT_TYPE,
   EMAIL_STATUS,
+  EXPENSE_CATEGORY,
   MEDICINE_TYPE,
   NOTIFICATION_CATEGORY,
   NOTIFICATION_LEVEL,
@@ -37,3 +38,6 @@ export const NotificationLevelEnum = (name: string) =>
 
 export const MedicineTypeEnum = (name: string) =>
   text(name, { enum: MEDICINE_TYPE });
+
+export const ExpenseCategoryEnum = (name: string) =>
+  text(name, { enum: EXPENSE_CATEGORY });

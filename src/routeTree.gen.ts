@@ -33,6 +33,7 @@ import { Route as DashboardDashboardLayoutCompaniesPaymentsRouteImport } from '.
 import { Route as DashboardDashboardLayoutCustomersIndexRouteImport } from './routes/dashboard/_dashboardLayout/customers/index'
 import { Route as DashboardDashboardLayoutCustomersCustomerIdRouteImport } from './routes/dashboard/_dashboardLayout/customers/$customerId'
 import { Route as DashboardDashboardLayoutCustomersPaymentsRouteImport } from './routes/dashboard/_dashboardLayout/customers/payments'
+import { Route as DashboardDashboardLayoutExpensesIndexRouteImport } from './routes/dashboard/_dashboardLayout/expenses/index'
 import { Route as DashboardDashboardLayoutMedicinesIndexRouteImport } from './routes/dashboard/_dashboardLayout/medicines/index'
 import { Route as DashboardDashboardLayoutSalesIndexRouteImport } from './routes/dashboard/_dashboardLayout/sales/index'
 import { Route as DashboardDashboardLayoutSettingsSettingsLayoutRouteImport } from './routes/dashboard/_dashboardLayout/settings/_settingsLayout'
@@ -174,6 +175,12 @@ const DashboardDashboardLayoutCustomersPaymentsRoute =
     path: '/customers/payments',
     getParentRoute: () => DashboardDashboardLayoutRoute,
   } as any)
+const DashboardDashboardLayoutExpensesIndexRoute =
+  DashboardDashboardLayoutExpensesIndexRouteImport.update({
+    id: '/expenses/',
+    path: '/expenses/',
+    getParentRoute: () => DashboardDashboardLayoutRoute,
+  } as any)
 const DashboardDashboardLayoutMedicinesIndexRoute =
   DashboardDashboardLayoutMedicinesIndexRouteImport.update({
     id: '/medicines/',
@@ -261,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/settings': typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
   '/dashboard/companies/': typeof DashboardDashboardLayoutCompaniesIndexRoute
   '/dashboard/customers/': typeof DashboardDashboardLayoutCustomersIndexRoute
+  '/dashboard/expenses/': typeof DashboardDashboardLayoutExpensesIndexRoute
   '/dashboard/medicines/': typeof DashboardDashboardLayoutMedicinesIndexRoute
   '/dashboard/sales/': typeof DashboardDashboardLayoutSalesIndexRoute
   '/dashboard/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
@@ -293,6 +301,7 @@ export interface FileRoutesByTo {
   '/dashboard/customers/payments': typeof DashboardDashboardLayoutCustomersPaymentsRoute
   '/dashboard/companies': typeof DashboardDashboardLayoutCompaniesIndexRoute
   '/dashboard/customers': typeof DashboardDashboardLayoutCustomersIndexRoute
+  '/dashboard/expenses': typeof DashboardDashboardLayoutExpensesIndexRoute
   '/dashboard/medicines': typeof DashboardDashboardLayoutMedicinesIndexRoute
   '/dashboard/sales': typeof DashboardDashboardLayoutSalesIndexRoute
   '/dashboard/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
@@ -330,6 +339,7 @@ export interface FileRoutesById {
   '/dashboard/_dashboardLayout/settings/_settingsLayout': typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
   '/dashboard/_dashboardLayout/companies/': typeof DashboardDashboardLayoutCompaniesIndexRoute
   '/dashboard/_dashboardLayout/customers/': typeof DashboardDashboardLayoutCustomersIndexRoute
+  '/dashboard/_dashboardLayout/expenses/': typeof DashboardDashboardLayoutExpensesIndexRoute
   '/dashboard/_dashboardLayout/medicines/': typeof DashboardDashboardLayoutMedicinesIndexRoute
   '/dashboard/_dashboardLayout/sales/': typeof DashboardDashboardLayoutSalesIndexRoute
   '/dashboard/_dashboardLayout/(admin)/users/$userId': typeof DashboardDashboardLayoutadminUsersUserIdRoute
@@ -366,6 +376,7 @@ export interface FileRouteTypes {
     | '/dashboard/settings'
     | '/dashboard/companies/'
     | '/dashboard/customers/'
+    | '/dashboard/expenses/'
     | '/dashboard/medicines/'
     | '/dashboard/sales/'
     | '/dashboard/users/$userId'
@@ -398,6 +409,7 @@ export interface FileRouteTypes {
     | '/dashboard/customers/payments'
     | '/dashboard/companies'
     | '/dashboard/customers'
+    | '/dashboard/expenses'
     | '/dashboard/medicines'
     | '/dashboard/sales'
     | '/dashboard/users/$userId'
@@ -434,6 +446,7 @@ export interface FileRouteTypes {
     | '/dashboard/_dashboardLayout/settings/_settingsLayout'
     | '/dashboard/_dashboardLayout/companies/'
     | '/dashboard/_dashboardLayout/customers/'
+    | '/dashboard/_dashboardLayout/expenses/'
     | '/dashboard/_dashboardLayout/medicines/'
     | '/dashboard/_dashboardLayout/sales/'
     | '/dashboard/_dashboardLayout/(admin)/users/$userId'
@@ -626,6 +639,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardDashboardLayoutCustomersPaymentsRouteImport
       parentRoute: typeof DashboardDashboardLayoutRoute
     }
+    '/dashboard/_dashboardLayout/expenses/': {
+      id: '/dashboard/_dashboardLayout/expenses/'
+      path: '/expenses'
+      fullPath: '/dashboard/expenses/'
+      preLoaderRoute: typeof DashboardDashboardLayoutExpensesIndexRouteImport
+      parentRoute: typeof DashboardDashboardLayoutRoute
+    }
     '/dashboard/_dashboardLayout/medicines/': {
       id: '/dashboard/_dashboardLayout/medicines/'
       path: '/medicines'
@@ -767,6 +787,7 @@ interface DashboardDashboardLayoutRouteChildren {
   DashboardDashboardLayoutSettingsSettingsLayoutRoute: typeof DashboardDashboardLayoutSettingsSettingsLayoutRouteWithChildren
   DashboardDashboardLayoutCompaniesIndexRoute: typeof DashboardDashboardLayoutCompaniesIndexRoute
   DashboardDashboardLayoutCustomersIndexRoute: typeof DashboardDashboardLayoutCustomersIndexRoute
+  DashboardDashboardLayoutExpensesIndexRoute: typeof DashboardDashboardLayoutExpensesIndexRoute
   DashboardDashboardLayoutMedicinesIndexRoute: typeof DashboardDashboardLayoutMedicinesIndexRoute
   DashboardDashboardLayoutSalesIndexRoute: typeof DashboardDashboardLayoutSalesIndexRoute
   DashboardDashboardLayoutadminUsersUserIdRoute: typeof DashboardDashboardLayoutadminUsersUserIdRoute
@@ -796,6 +817,8 @@ const DashboardDashboardLayoutRouteChildren: DashboardDashboardLayoutRouteChildr
       DashboardDashboardLayoutCompaniesIndexRoute,
     DashboardDashboardLayoutCustomersIndexRoute:
       DashboardDashboardLayoutCustomersIndexRoute,
+    DashboardDashboardLayoutExpensesIndexRoute:
+      DashboardDashboardLayoutExpensesIndexRoute,
     DashboardDashboardLayoutMedicinesIndexRoute:
       DashboardDashboardLayoutMedicinesIndexRoute,
     DashboardDashboardLayoutSalesIndexRoute:

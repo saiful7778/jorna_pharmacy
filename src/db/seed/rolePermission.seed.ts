@@ -36,6 +36,12 @@ const employeePermissions: Array<PermissionType> = [
   { level: "system", resource: "sale_closing", action: "read" },
   { level: "system", resource: "sale_closing", action: "list" },
 
+  // Expenses
+  { level: "system", resource: "expense", action: "create" },
+  { level: "system", resource: "expense", action: "read" },
+  { level: "system", resource: "expense", action: "list" },
+  { level: "system", resource: "expense", action: "update" },
+
   // Inventory and purchases (read only)
   { level: "system", resource: "medicine", action: "read" },
   { level: "system", resource: "medicine", action: "list" },
@@ -71,6 +77,7 @@ const adminPermissions: Array<PermissionType> = [
   { level: "system", resource: "salary", action: "manage" },
   { level: "system", resource: "sale", action: "manage" },
   { level: "system", resource: "sale_closing", action: "manage" },
+  { level: "system", resource: "expense", action: "manage" },
 ];
 
 const superAdminPermissions: Array<PermissionType> = [
@@ -91,6 +98,7 @@ const superAdminPermissions: Array<PermissionType> = [
   { level: "system", resource: "salary", action: "manage" },
   { level: "system", resource: "sale", action: "manage" },
   { level: "system", resource: "sale_closing", action: "manage" },
+  { level: "system", resource: "expense", action: "manage" },
 ];
 
 export const rolesAndPermissionData: Array<{

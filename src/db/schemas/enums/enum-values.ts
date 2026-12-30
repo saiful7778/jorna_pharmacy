@@ -15,6 +15,7 @@ export const RESOURCE_TYPE = [
   "salary",
   "sale",
   "sale_closing",
+  "expense",
 ] as const;
 export const ACTION_TYPE = [
   "create",
@@ -84,5 +85,21 @@ export const MEDICINE_TYPE = [
   "drop",
   "injection",
   "cream",
+  "other",
+] as const;
+
+export const EXPENSE_CATEGORY = [
+  "electricity",
+  "rent",
+  "packing",
+  "snacks",
+  "transport",
+  "internet",
+  "water",
+  "gas",
+  "cleaning",
+  "maintenance",
+  "stationery",
+  "marketing",
   "other",
 ] as const;

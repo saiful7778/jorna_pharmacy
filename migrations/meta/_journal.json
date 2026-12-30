@@ -29,6 +29,13 @@
       "when": 1798599476587,
       "tag": "0003_add_total_remaining",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798631171503,
+      "tag": "0004_striped_rictor",
+      "breakpoints": true
     }
   ]
 }
