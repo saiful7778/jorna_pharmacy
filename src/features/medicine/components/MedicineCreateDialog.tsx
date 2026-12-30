@@ -67,7 +67,7 @@ export function MedicineCreateDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogResponsiveContent className="sm:max-w-2xl">
+      <DialogResponsiveContent className="max-w-full rounded-none sm:max-w-2xl sm:rounded-lg">
         <DialogStickyHeader>
           <DialogTitle>Add medicine</DialogTitle>
           <DialogDescription>

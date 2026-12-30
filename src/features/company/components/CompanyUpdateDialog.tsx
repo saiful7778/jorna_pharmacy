@@ -76,7 +76,7 @@ export function CompanyUpdateDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogResponsiveContent>
+      <DialogResponsiveContent className="max-w-full rounded-none sm:max-w-3xl sm:rounded-lg">
         <DialogStickyHeader>
           <DialogTitle>Update &quot;{companyData.name}&quot;</DialogTitle>
           <DialogDescription>Carefully update company data</DialogDescription>

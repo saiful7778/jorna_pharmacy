@@ -64,7 +64,7 @@ export function CompanyCreateDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogResponsiveContent>
+      <DialogResponsiveContent className="max-w-full rounded-none sm:max-w-2xl sm:rounded-lg">
         <DialogStickyHeader>
           <DialogTitle>Create company</DialogTitle>
           <DialogDescription>

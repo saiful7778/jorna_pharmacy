@@ -113,7 +113,7 @@ function SaleClosingCreateDialog() {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogResponsiveContent>
+      <DialogResponsiveContent className="max-w-full rounded-none sm:max-w-5xl sm:rounded-lg">
         <DialogStickyHeader>
           <DialogTitle>New sale closing</DialogTitle>
           <DialogDescription>
