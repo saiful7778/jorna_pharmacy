@@ -1,4 +1,3 @@
-/* eslint-disable @eslint-react/no-array-index-key */
 import {
   createContext,
   Fragment,
@@ -260,6 +259,7 @@ export function SearchableSelectorContent<T>({
           <CommandList className="max-h-75 overflow-y-auto">
             <CommandGroup>
               {items.map((item, idx) => (
+                // eslint-disable-next-line @eslint-react/no-array-index-key
                 <Fragment key={idx}>{children(item)}</Fragment>
               ))}
             </CommandGroup>
@@ -302,6 +302,7 @@ export function SearchableSelectorLoadingSkeleton({
   return (
     <div className="space-y-2 p-2">
       {Array.from({ length: count }).map((_, idx) => (
+        // eslint-disable-next-line @eslint-react/no-array-index-key
         <Fragment key={idx}>{children}</Fragment>
       ))}
     </div>

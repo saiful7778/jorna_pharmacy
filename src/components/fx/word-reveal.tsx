@@ -37,7 +37,7 @@ export function WordReveal({
         {words.map((w, i) => (
           <span
             // Words are static for a given `text`; index keeps duplicate words stable.
-            // eslint-disable-next-line @eslint-react/no-array-index-key -- static split
+            // eslint-disable-next-line @eslint-react/no-array-index-key
             key={`${i}-${w}`}
             className="inline-block overflow-hidden pb-[0.18em] align-bottom"
           >

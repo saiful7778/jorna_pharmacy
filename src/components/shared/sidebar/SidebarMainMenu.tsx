@@ -1,4 +1,3 @@
-/* eslint-disable @eslint-react/no-array-index-key */
 import { useMemo } from "react";
 
 import { useLocation } from "@tanstack/react-router";
@@ -29,6 +28,7 @@ export function SidebarMainMenu() {
   return (
     <>
       {sidebarLinks.map(({ groupName, items }, idx) => (
+        // eslint-disable-next-line @eslint-react/no-array-index-key
         <SidebarGroup key={`sidebar-group-${idx}`}>
           {groupName && <SidebarGroupLabel>{groupName}</SidebarGroupLabel>}
           <SidebarGroupContent>
@@ -36,6 +36,7 @@ export function SidebarMainMenu() {
               {items.map((menuLink, menuIdx) => (
                 <NestedMenuItem
                   pathname={pathname}
+                  // eslint-disable-next-line @eslint-react/no-array-index-key
                   key={`nav-${idx}-${menuIdx}`}
                   menuLink={menuLink}
                 />
