@@ -49,6 +49,12 @@ function createStatement(client: Client, sql: string) {
       return args;
     },
     bind(...values: Array<InValue>) {
+      // D1 rejects Date objects at bind time; libsql would silently accept them.
+      for (const value of values) {
+        if (value instanceof Date) {
+          throw new TypeError("D1_TYPE_ERROR: Type 'object' not supported");
+        }
+      }
       args = values;
       return statement;
     },
