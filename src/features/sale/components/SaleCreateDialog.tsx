@@ -60,10 +60,11 @@ const formInitialValue: SaleCreateFormInputType = {
   customerPhone: "",
   customerAddress: "",
   items: [],
-  subtotalAmount: "0",
+  subtotalAmount: "",
   totalAmount: "",
+  discountPercent: "",
   discountAmount: "",
-  paidAmount: "0",
+  paidAmount: "",
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -133,6 +134,24 @@ export function SaleCreateDialog({ customerId }: { customerId?: string }) {
   }, [totalAmount, setValue, getValues]);
 
   useEffect(() => {
+    if (subtotalAmount <= 0) {
+      if (getValues("discountPercent")) setValue("discountPercent", "");
+      if (getValues("discountAmount")) setValue("discountAmount", "");
+      return;
+    }
+    const percent = getValues("discountPercent");
+    if (percent !== "" && percent !== undefined) {
+      const next = String(
+        Math.round(((subtotalAmount * (Number(percent) || 0)) / 100) * 100) /
+          100
+      );
+      if (getValues("discountAmount") !== next) {
+        setValue("discountAmount", next);
+      }
+    }
+  }, [subtotalAmount, setValue, getValues]);
+
+  useEffect(() => {
     if (customerId) {
       setValue("customerId", customerId);
     }
@@ -140,6 +159,44 @@ export function SaleCreateDialog({ customerId }: { customerId?: string }) {
       reset(formInitialValue);
     };
   }, [reset, setValue, customerId]);
+
+  const onSaleDiscountPercentChange = useCallback(
+    (value: string) => {
+      if (value === "") {
+        setValue("discountAmount", "", { shouldDirty: true });
+        return;
+      }
+      const base = Number(getValues("subtotalAmount")) || 0;
+      setValue(
+        "discountAmount",
+        base > 0
+          ? String(
+              Math.round(((base * (Number(value) || 0)) / 100) * 100) / 100
+            )
+          : "",
+        { shouldDirty: true }
+      );
+    },
+    [getValues, setValue]
+  );
+
+  const onSaleDiscountAmountChange = useCallback(
+    (value: string) => {
+      if (value === "") {
+        setValue("discountPercent", "", { shouldDirty: true });
+        return;
+      }
+      const base = Number(getValues("subtotalAmount")) || 0;
+      setValue(
+        "discountPercent",
+        base > 0
+          ? String(Math.round(((Number(value) || 0) / base) * 100 * 100) / 100)
+          : "",
+        { shouldDirty: true }
+      );
+    },
+    [getValues, setValue]
+  );
 
   const onSubmit = handleSubmit((values) => {
     mutate({
@@ -253,6 +310,24 @@ export function SaleCreateDialog({ customerId }: { customerId?: string }) {
                     />
                   </div>
                   <div className="border-r border-b p-2">
+                    <Label>Discount (%)</Label>
+                  </div>
+                  <div className="border-b">
+                    <InputField
+                      control={control}
+                      name="discountPercent"
+                      className="rounded-none border-none"
+                      placeholder="Discount percent"
+                      type="number"
+                      min={0}
+                      step="any"
+                      inputMode="decimal"
+                      showError={false}
+                      onValueChange={onSaleDiscountPercentChange}
+                      disabled={isPending}
+                    />
+                  </div>
+                  <div className="border-r border-b p-2">
                     <Label>Discount amount</Label>
                   </div>
                   <div className="border-b">
@@ -264,8 +339,10 @@ export function SaleCreateDialog({ customerId }: { customerId?: string }) {
                       type="number"
                       min={0}
                       max={subtotalAmount}
-                      inputMode="numeric"
+                      step="any"
+                      inputMode="decimal"
                       showError={false}
+                      onValueChange={onSaleDiscountAmountChange}
                       disabled={isPending}
                     />
                   </div>

@@ -1,16 +1,16 @@
 import z from "zod";
 
-import { emptyStrSchema } from "#/lib/zod-schemas/baseZodSchema";
+import {
+  emptyStrNumToUndefined,
+  emptyStrSchema,
+} from "#/lib/zod-schemas/baseZodSchema";
 
 export const saleMedicineFormItem = z.object({
   medicineId: z.uuid(),
   medicineName: z.string(),
   price: z.number(),
   stock: z.number(),
-  quantity: z.preprocess(
-    (v) => (v === "" || v === null || v === undefined ? undefined : v),
-    z.coerce.number().check(z.int(), z.positive())
-  ),
+  quantity: emptyStrNumToUndefined(z.number().check(z.int(), z.positive())),
 });
 
 export const saleCreateFormSchema = z
@@ -21,22 +21,17 @@ export const saleCreateFormSchema = z
     customerPhone: emptyStrSchema.optional(),
     customerAddress: emptyStrSchema.optional(),
     items: z.array(saleMedicineFormItem),
-    subtotalAmount: z.preprocess(
-      (v) => (v === "" || v === null || v === undefined ? undefined : v),
-      z.coerce.number().check(z.nonnegative()).optional()
+    subtotalAmount: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
     ),
-    discountAmount: z.preprocess(
-      (v) => (v === "" || v === null || v === undefined ? undefined : v),
-      z.coerce.number().check(z.nonnegative()).optional()
+    discountPercent: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
     ),
-    totalAmount: z.preprocess(
-      (v) => (v === "" || v === null || v === undefined ? undefined : v),
-      z.coerce.number().check(z.nonnegative())
+    discountAmount: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
     ),
-    paidAmount: z.preprocess(
-      (v) => (v === "" || v === null || v === undefined ? undefined : v),
-      z.coerce.number().check(z.nonnegative())
-    ),
+    totalAmount: emptyStrNumToUndefined(z.number().check(z.nonnegative())),
+    paidAmount: emptyStrNumToUndefined(z.number().check(z.nonnegative())),
   })
   .superRefine((data, ctx) => {
     const discountAmount = data.discountAmount;

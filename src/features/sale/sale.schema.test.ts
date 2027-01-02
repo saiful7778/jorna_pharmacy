@@ -24,6 +24,19 @@ describe("sale schemas", () => {
     expect(result.success).toBe(true);
   });
 
+  it("accepts a discount percent alongside the discount amount", () => {
+    const result = saleCreateFormSchema.safeParse({
+      items: [],
+      subtotalAmount: "100",
+      discountPercent: "10",
+      discountAmount: "10",
+      totalAmount: "90",
+      paidAmount: "0",
+    });
+
+    expect(result.success).toBe(true);
+  });
+
   it("accepts fractional totals in the create schema", () => {
     const result = saleCreateSchema.safeParse({
       items: [{ medicineId: MEDICINE_ID, quantity: 1 }],
