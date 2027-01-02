@@ -29,6 +29,8 @@ const RETURN_REASONS = [
 
 const PURCHASE_DELETE_PROBABILITY = 0.05;
 
+const roundMoney = (value: number) => Math.round(value * 100) / 100;
+
 export async function seedPurchases(
   db: DatabaseType,
   {
@@ -75,6 +77,13 @@ export async function seedPurchases(
       .map((medicine) => {
         const qtyPurchased = faker.number.int({ min: 20, max: 300 });
         const costPerUnit = faker.number.int({ min: 5, max: 400 });
+        const vatPercent = faker.datatype.boolean(0.4)
+          ? null
+          : faker.helpers.arrayElement([5, 7.5, 10, 15]);
+        const vatAmount =
+          vatPercent === null
+            ? 0
+            : roundMoney((qtyPurchased * costPerUnit * vatPercent) / 100);
 
         return {
           id: crypto.randomUUID(),
@@ -87,6 +96,8 @@ export async function seedPurchases(
           sellPerUnit: Math.ceil(
             costPerUnit * faker.number.float({ min: 1.1, max: 1.4 })
           ),
+          vatPercent,
+          vatAmount,
           expiryDate: addDays(
             createdAt,
             faker.number.int({ min: 365, max: 1095 })
@@ -103,7 +114,12 @@ export async function seedPurchases(
       min: 0,
       max: Math.floor(subtotalAmount * 0.02),
     });
-    const totalAmount = subtotalAmount - discountAmount;
+    const vatAmount = roundMoney(
+      items.reduce((sum, item) => sum + item.vatAmount, 0)
+    );
+    const vatPercent =
+      vatAmount > 0 ? roundMoney((vatAmount / subtotalAmount) * 100) : null;
+    const totalAmount = roundMoney(subtotalAmount - discountAmount + vatAmount);
 
     purchasesData.push({
       id: purchaseId,
@@ -111,10 +127,12 @@ export async function seedPurchases(
       companyInvoiceNo,
       subtotalAmount,
       discountAmount,
+      vatPercent,
+      vatAmount,
       totalAmount,
       paidAmount: faker.datatype.boolean(0.8)
         ? totalAmount
-        : faker.number.int({ min: 0, max: totalAmount - 1 }),
+        : faker.number.int({ min: 0, max: Math.floor(totalAmount) - 1 }),
       note: null,
       createdBy: faker.helpers.arrayElement(users).id,
       createdAt,

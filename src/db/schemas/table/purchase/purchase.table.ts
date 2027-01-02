@@ -2,6 +2,7 @@ import { relations } from "drizzle-orm";
 import {
   foreignKey,
   index,
+  real,
   sqliteTable,
   text,
   uniqueIndex,
@@ -34,6 +35,8 @@ export const PurchaseTable = sqliteTable(
     companyInvoiceNo: text("company_invoice_no"),
     subtotalAmount: db_money("subtotal_amount").notNull(),
     discountAmount: db_money("discount_amount").notNull().default(0),
+    vatPercent: real("vat_percent"),
+    vatAmount: db_money("vat_amount").notNull().default(0),
     totalAmount: db_money("total_amount").notNull(),
     paidAmount: db_money("paid_amount").notNull().default(0),
     note: text("note"),

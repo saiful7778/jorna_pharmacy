@@ -4,6 +4,7 @@ import {
   foreignKey,
   index,
   integer,
+  real,
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
@@ -38,6 +39,8 @@ export const PurchaseItemTable = sqliteTable(
     qtyRemaining: integer("qty_remaining").notNull(),
     costPerUnit: db_money("cost_per_unit").notNull(),
     sellPerUnit: db_money("sell_per_unit").notNull(),
+    vatPercent: real("vat_percent"),
+    vatAmount: db_money("vat_amount").notNull().default(0),
     expiryDate: db_date("expiry_date"),
     createdAt: db_created_at,
     updatedAt: db_updated_at,
