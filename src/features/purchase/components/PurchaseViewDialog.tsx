@@ -127,13 +127,14 @@ function PurchaseViewContent({ purchase }: { purchase: PurchaseDetailsType }) {
               <TableHead className="text-right">Remaining</TableHead>
               <TableHead className="text-right">Cost / unit</TableHead>
               <TableHead className="text-right">Sell / unit</TableHead>
+              <TableHead className="text-right">VAT</TableHead>
               <TableHead>Expiry</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {purchase.items.length === 0 && (
               <TableRow>
-                <TableCell colSpan={7} className="text-center">
+                <TableCell colSpan={8} className="text-center">
                   No items in this purchase
                 </TableCell>
               </TableRow>
@@ -163,6 +164,20 @@ function PurchaseViewContent({ purchase }: { purchase: PurchaseDetailsType }) {
                 <TableCell className="text-right">
                   {formatCurrency(item.sellPerUnit)}
                 </TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {item.vatAmount > 0 ? (
+                    <>
+                      <span>{formatCurrency(item.vatAmount)}</span>
+                      {item.vatPercent !== null && (
+                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                          {item.vatPercent}%
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </TableCell>
                 <TableCell>
                   {item.expiryDate ? (
                     <FormatDateCell
@@ -187,6 +202,14 @@ function PurchaseViewContent({ purchase }: { purchase: PurchaseDetailsType }) {
         <TotalRow
           label="Discount"
           value={formatCurrency(purchase.discountAmount)}
+        />
+        <TotalRow
+          label={
+            purchase.vatPercent !== null
+              ? `VAT (${purchase.vatPercent}%)`
+              : "VAT"
+          }
+          value={formatCurrency(purchase.vatAmount)}
         />
         <TotalRow label="Total" value={formatCurrency(purchase.totalAmount)} />
         <TotalRow label="Paid" value={formatCurrency(purchase.paidAmount)} />

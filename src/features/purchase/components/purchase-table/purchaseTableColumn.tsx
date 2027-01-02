@@ -74,8 +74,7 @@ export const purchaseTableColumn: Array<ColumnDef<PurchaseTableRowDataType>> = [
       />
     ),
     cell: ({ row }) => {
-      const { totalAmount } = row.original;
-      const discountAmount = row.original.discountAmount;
+      const { totalAmount, discountAmount, vatAmount } = row.original;
 
       return (
         <div className="text-right">
@@ -85,6 +84,11 @@ export const purchaseTableColumn: Array<ColumnDef<PurchaseTableRowDataType>> = [
           {discountAmount > DUE_EPSILON && (
             <span className="mt-0.5 block text-xs text-muted-foreground tabular-nums">
               Discount {formatCurrency(discountAmount)}
+            </span>
+          )}
+          {vatAmount > DUE_EPSILON && (
+            <span className="mt-0.5 block text-xs text-muted-foreground tabular-nums">
+              VAT {formatCurrency(vatAmount)}
             </span>
           )}
         </div>

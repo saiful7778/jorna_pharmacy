@@ -101,6 +101,8 @@ export const listPurchaseProcedure = purchaseImpl.list
           note: PurchaseTable.note,
           subtotalAmount: PurchaseTable.subtotalAmount,
           discountAmount: PurchaseTable.discountAmount,
+          vatPercent: PurchaseTable.vatPercent,
+          vatAmount: PurchaseTable.vatAmount,
           totalAmount: PurchaseTable.totalAmount,
           paidAmount: PurchaseTable.paidAmount,
           dueAmount: sql<number>`MAX(${PurchaseTable.totalAmount} - ${PurchaseTable.paidAmount}, 0)`,
@@ -196,15 +198,23 @@ export const purchaseCreateProcedure = purchaseImpl.create
     }
 
     const purchaseId = crypto.randomUUID();
+    const roundMoney = (value: number) => Math.round(value * 100) / 100;
+    const itemsWithVat = input.items.map((item) => {
+      const lineTotal = item.qtyPurchased * item.costPerUnit;
+      const vatAmount = roundMoney(
+        item.vatAmount ?? (lineTotal * (item.vatPercent ?? 0)) / 100
+      );
+      const vatPercent =
+        item.vatPercent ??
+        (lineTotal > 0 ? roundMoney((vatAmount / lineTotal) * 100) : 0);
+      return { item, lineTotal, vatAmount, vatPercent };
+    });
     const subtotalAmount =
-      input.items.length > 0
-        ? Math.round(
-            input.items.reduce(
-              (sum, item) => sum + item.qtyPurchased * item.costPerUnit,
-              0
-            ) * 100
-          ) / 100
-        : Math.round((input.subtotalAmount ?? input.totalAmount) * 100) / 100;
+      itemsWithVat.length > 0
+        ? roundMoney(
+            itemsWithVat.reduce((sum, item) => sum + item.lineTotal, 0)
+          )
+        : roundMoney(input.subtotalAmount ?? input.totalAmount);
 
     const discountAmount = input.discountAmount;
 
@@ -212,8 +222,20 @@ export const purchaseCreateProcedure = purchaseImpl.create
       throw errors.BAD_REQUEST();
     }
 
-    const totalAmount =
-      Math.round((subtotalAmount - discountAmount) * 100) / 100;
+    const itemVatTotal = roundMoney(
+      itemsWithVat.reduce((sum, item) => sum + item.vatAmount, 0)
+    );
+    const vatAmount =
+      input.vatAmount !== undefined
+        ? roundMoney(input.vatAmount)
+        : input.vatPercent !== undefined
+          ? roundMoney((subtotalAmount * input.vatPercent) / 100)
+          : itemVatTotal;
+    const vatPercent =
+      input.vatPercent ??
+      (subtotalAmount > 0 ? roundMoney((vatAmount / subtotalAmount) * 100) : 0);
+
+    const totalAmount = roundMoney(subtotalAmount - discountAmount + vatAmount);
 
     if (Math.abs(totalAmount - input.totalAmount) > 0.01) {
       throw errors.BAD_REQUEST();
@@ -246,7 +268,11 @@ export const purchaseCreateProcedure = purchaseImpl.create
     const newMedicines: Array<InsertMedicine & { id: string }> = [];
     const purchaseItems: Array<InsertPurchaseItem> = [];
 
-    for (const item of input.items) {
+    for (const {
+      item,
+      vatAmount: itemVatAmount,
+      vatPercent: itemVatPercent,
+    } of itemsWithVat) {
       let medicineId = item.medicineId;
 
       if (item.isNew) {
@@ -278,6 +304,8 @@ export const purchaseCreateProcedure = purchaseImpl.create
         qtyRemaining: item.qtyPurchased,
         costPerUnit: item.costPerUnit,
         sellPerUnit: item.sellPerUnit,
+        vatPercent: itemVatPercent,
+        vatAmount: itemVatAmount,
         expiryDate: item.expiryDate,
       });
     }
@@ -291,6 +319,8 @@ export const purchaseCreateProcedure = purchaseImpl.create
           createdBy: context.user.id,
           subtotalAmount,
           discountAmount,
+          vatPercent,
+          vatAmount,
           totalAmount,
           paidAmount: input.paidAmount,
         } satisfies InsertPurchase & { id: string })

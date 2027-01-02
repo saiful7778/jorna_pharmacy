@@ -1,7 +1,10 @@
 import z from "zod";
 
 import { MedicineTypeEnumSchema } from "#/db/schemas/enums/zod-db-enums";
-import { emptyStrSchema } from "#/lib/zod-schemas/baseZodSchema";
+import {
+  emptyStrNumToUndefined,
+  emptyStrSchema,
+} from "#/lib/zod-schemas/baseZodSchema";
 
 export const purchaseMedicineFormItem = z
   .object({
@@ -12,9 +15,21 @@ export const purchaseMedicineFormItem = z
     genericName: emptyStrSchema.optional(),
     strength: emptyStrSchema.optional(),
     baseUnit: z.string().optional(),
-    qtyPurchased: z.coerce.number().check(z.int(), z.positive()),
-    costPerUnit: z.coerce.number().check(z.float32(), z.positive()),
-    sellPerUnit: z.coerce.number().check(z.float32(), z.positive()),
+    qtyPurchased: emptyStrNumToUndefined(
+      z.number().check(z.int(), z.positive())
+    ),
+    costPerUnit: emptyStrNumToUndefined(
+      z.number().check(z.float32(), z.positive())
+    ),
+    sellPerUnit: emptyStrNumToUndefined(
+      z.number().check(z.float32(), z.positive())
+    ),
+    vatPercent: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
+    ),
+    vatAmount: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
+    ),
     expiryDate: z.date().optional(),
   })
   .refine(
@@ -38,27 +53,36 @@ export const purchaseCreateFormSchema = z
     companyPhone: emptyStrSchema.optional(),
     companyAddress: emptyStrSchema.optional(),
     items: z.array(purchaseMedicineFormItem),
-    subtotalAmount: z.preprocess(
-      (v) => (v === "" || v === null || v === undefined ? undefined : v),
-      z.coerce.number().check(z.nonnegative()).optional()
+    subtotalAmount: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
     ),
-    discountAmount: z.preprocess(
-      (v) => (v === "" || v === null || v === undefined ? undefined : v),
-      z.coerce.number().check(z.nonnegative()).optional()
+    discountPercent: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
     ),
-    totalAmount: z.preprocess(
-      (v) => (v === "" || v === null || v === undefined ? undefined : v),
-      z.coerce.number().check(z.nonnegative())
+    discountAmount: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
     ),
-    paidAmount: z.preprocess(
-      (v) => (v === "" || v === null || v === undefined ? undefined : v),
-      z.coerce.number().check(z.nonnegative())
+    vatPercent: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
     ),
+    vatAmount: emptyStrNumToUndefined(
+      z.number().check(z.nonnegative()).optional()
+    ),
+    totalAmount: emptyStrNumToUndefined(z.number().check(z.nonnegative())),
+    paidAmount: emptyStrNumToUndefined(z.number().check(z.nonnegative())),
   })
   .superRefine((data, ctx) => {
     const totalAmount = data.totalAmount;
     const paidAmount = data.paidAmount;
     const discountAmount = data.discountAmount;
+
+    if (!data.companyId && !data.companyName) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["companyName"],
+        message: "Company is required",
+      });
+    }
     const itemsSubtotalAmount = data.items.reduce(
       (sum, item) => sum + item.qtyPurchased * item.costPerUnit,
       0
@@ -102,6 +126,8 @@ export const purchaseMedicineItem = z
     qtyPurchased: z.number().check(z.int(), z.positive()),
     costPerUnit: z.number().check(z.float32(), z.positive()),
     sellPerUnit: z.number().check(z.float32(), z.positive()),
+    vatPercent: z.number().check(z.nonnegative()).optional(),
+    vatAmount: z.number().check(z.nonnegative()).optional(),
     expiryDate: z.date().optional(),
   })
   .refine(
@@ -122,6 +148,8 @@ export const purchaseCreateSchema = z
     items: z.array(purchaseMedicineItem),
     subtotalAmount: z.number().check(z.nonnegative()).optional(),
     discountAmount: z.number().check(z.nonnegative()).optional().default(0),
+    vatPercent: z.number().check(z.nonnegative()).optional(),
+    vatAmount: z.number().check(z.nonnegative()).optional(),
     totalAmount: z.number().check(z.positive()),
     paidAmount: z.number().check(z.nonnegative()).optional().default(0),
   })

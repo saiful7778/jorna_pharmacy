@@ -56,6 +56,8 @@ const listPurchaseContract = purchaseBaseContract
             note: true,
             subtotalAmount: true,
             discountAmount: true,
+            vatPercent: true,
+            vatAmount: true,
             totalAmount: true,
             paidAmount: true,
             createdAt: true,

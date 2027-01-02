@@ -55,6 +55,8 @@ type PurchaseMedicineFormInputType =
   PurchaseCreateFormInputType["items"][number];
 type PurchaseMedicineFormType = PurchaseCreateFormType["items"][number];
 
+const roundTwo = (value: number) => Math.round(value * 100) / 100;
+
 const defaultItemValue: PurchaseMedicineFormInputType = {
   isNew: true,
   medicineName: "",
@@ -64,6 +66,8 @@ const defaultItemValue: PurchaseMedicineFormInputType = {
   qtyPurchased: "",
   costPerUnit: "",
   sellPerUnit: "",
+  vatPercent: "",
+  vatAmount: "",
 };
 
 function getFormInitialValue(
@@ -76,10 +80,13 @@ function getFormInitialValue(
     companyPhone: "",
     companyAddress: "",
     items: [],
-    subtotalAmount: "0",
+    subtotalAmount: "",
+    discountPercent: "",
     discountAmount: "",
+    vatPercent: "",
+    vatAmount: "",
     totalAmount: "",
-    paidAmount: "0",
+    paidAmount: "",
   };
 }
 
@@ -122,6 +129,7 @@ export function PurchaseCreateDialog({ companyId }: { companyId?: string }) {
   const isNewCompany = useWatch({ control, name: "isNewCompany" });
   const subtotalAmountValue = useWatch({ control, name: "subtotalAmount" });
   const discountAmount = useWatch({ control, name: "discountAmount" });
+  const vatAmountValue = useWatch({ control, name: "vatAmount" });
   const paidAmount = useWatch({ control, name: "paidAmount" });
 
   const computedSubtotalAmount = useMemo(
@@ -135,9 +143,23 @@ export function PurchaseCreateDialog({ companyId }: { companyId?: string }) {
   );
   const hasItems = itemsValue.length > 0;
   const subtotalAmount = Number(subtotalAmountValue) || 0;
+  const computedItemVatAmount = useMemo(
+    () =>
+      itemsValue.reduce(
+        (acc, { vatAmount }) => acc + (Number(vatAmount) || 0),
+        0
+      ),
+    [itemsValue]
+  );
+  const vatAmount = Number(vatAmountValue) || 0;
   const totalAmount = useMemo(
-    () => subtotalAmount - (Number(discountAmount) || 0),
-    [subtotalAmount, discountAmount]
+    () =>
+      roundTwo(
+        subtotalAmount -
+          (Number(discountAmount) || 0) +
+          (Number(vatAmount) || 0)
+      ),
+    [subtotalAmount, discountAmount, vatAmount]
   );
 
   const dueAmount = useMemo(
@@ -153,6 +175,21 @@ export function PurchaseCreateDialog({ companyId }: { companyId?: string }) {
   }, [hasItems, computedSubtotalAmount, setValue, getValues]);
 
   useEffect(() => {
+    if (!hasItems) return;
+    const nextVatAmount = String(roundTwo(computedItemVatAmount));
+    if (getValues("vatAmount") !== nextVatAmount) {
+      setValue("vatAmount", nextVatAmount);
+    }
+    const nextVatPercent =
+      subtotalAmount > 0
+        ? String(roundTwo((computedItemVatAmount / subtotalAmount) * 100))
+        : "0";
+    if (getValues("vatPercent") !== nextVatPercent) {
+      setValue("vatPercent", nextVatPercent);
+    }
+  }, [hasItems, computedItemVatAmount, subtotalAmount, setValue, getValues]);
+
+  useEffect(() => {
     const next = totalAmount > 0 ? String(totalAmount) : "";
     if (getValues("totalAmount") !== next) {
       setValue("totalAmount", next);
@@ -160,16 +197,98 @@ export function PurchaseCreateDialog({ companyId }: { companyId?: string }) {
   }, [totalAmount, setValue, getValues]);
 
   useEffect(() => {
-    if (subtotalAmount <= 0 && getValues("discountAmount")) {
-      setValue("discountAmount", "");
+    if (subtotalAmount <= 0) {
+      if (getValues("discountPercent")) setValue("discountPercent", "");
+      if (getValues("discountAmount")) setValue("discountAmount", "");
+      return;
+    }
+    const percent = getValues("discountPercent");
+    if (percent !== "" && percent !== undefined) {
+      const next = String(
+        roundTwo((subtotalAmount * (Number(percent) || 0)) / 100)
+      );
+      if (getValues("discountAmount") !== next) {
+        setValue("discountAmount", next);
+      }
     }
   }, [subtotalAmount, setValue, getValues]);
+
+  useEffect(() => {
+    if (!hasItems && subtotalAmount <= 0) {
+      if (getValues("vatPercent")) setValue("vatPercent", "");
+      if (getValues("vatAmount")) setValue("vatAmount", "");
+    }
+  }, [hasItems, subtotalAmount, setValue, getValues]);
 
   useEffect(() => {
     return () => {
       reset(getFormInitialValue());
     };
   }, [reset]);
+
+  const onPurchaseDiscountPercentChange = useCallback(
+    (value: string) => {
+      if (value === "") {
+        setValue("discountAmount", "", { shouldDirty: true });
+        return;
+      }
+      const base = Number(getValues("subtotalAmount")) || 0;
+      setValue(
+        "discountAmount",
+        base > 0 ? String(roundTwo((base * (Number(value) || 0)) / 100)) : "",
+        { shouldDirty: true }
+      );
+    },
+    [getValues, setValue]
+  );
+
+  const onPurchaseDiscountAmountChange = useCallback(
+    (value: string) => {
+      if (value === "") {
+        setValue("discountPercent", "", { shouldDirty: true });
+        return;
+      }
+      const base = Number(getValues("subtotalAmount")) || 0;
+      setValue(
+        "discountPercent",
+        base > 0 ? String(roundTwo(((Number(value) || 0) / base) * 100)) : "",
+        { shouldDirty: true }
+      );
+    },
+    [getValues, setValue]
+  );
+
+  const onPurchaseVatPercentChange = useCallback(
+    (value: string) => {
+      if (value === "") {
+        setValue("vatAmount", "", { shouldDirty: true });
+        return;
+      }
+      const base = Number(getValues("subtotalAmount")) || 0;
+      setValue(
+        "vatAmount",
+        base > 0 ? String(roundTwo((base * (Number(value) || 0)) / 100)) : "",
+        { shouldDirty: true }
+      );
+    },
+    [getValues, setValue]
+  );
+
+  const onPurchaseVatAmountChange = useCallback(
+    (value: string) => {
+      if (value === "") {
+        setValue("vatPercent", "", { shouldDirty: true });
+        return;
+      }
+      const base = Number(getValues("subtotalAmount")) || 0;
+      setValue(
+        "vatPercent",
+        base > 0 ? String(roundTwo(((Number(value) || 0) / base) * 100)) : "",
+        { shouldDirty: true }
+      );
+    },
+    [getValues, setValue]
+  );
 
   const onSubmit = handleSubmit((values) => {
     mutate({
@@ -180,6 +299,8 @@ export function PurchaseCreateDialog({ companyId }: { companyId?: string }) {
       subtotalAmount: values.subtotalAmount,
       totalAmount: values.totalAmount,
       discountAmount: values.discountAmount,
+      vatPercent: values.vatPercent,
+      vatAmount: values.vatAmount,
       paidAmount: values.paidAmount,
       items: values.items,
     });
@@ -267,9 +388,28 @@ export function PurchaseCreateDialog({ companyId }: { companyId?: string }) {
                       placeholder="Subtotal amount"
                       type="number"
                       min={0}
-                      inputMode="numeric"
+                      step="any"
+                      inputMode="decimal"
                       showError={false}
                       readOnly={hasItems}
+                      disabled={isPending}
+                    />
+                  </div>
+                  <div className="border-r border-b p-2">
+                    <Label>Discount (%)</Label>
+                  </div>
+                  <div className="border-b">
+                    <InputField
+                      control={control}
+                      name="discountPercent"
+                      className="rounded-none border-none"
+                      placeholder="Discount percent"
+                      type="number"
+                      min={0}
+                      step="any"
+                      inputMode="decimal"
+                      showError={false}
+                      onValueChange={onPurchaseDiscountPercentChange}
                       disabled={isPending}
                     />
                   </div>
@@ -285,8 +425,46 @@ export function PurchaseCreateDialog({ companyId }: { companyId?: string }) {
                       type="number"
                       min={0}
                       max={subtotalAmount}
-                      inputMode="numeric"
+                      step="any"
+                      inputMode="decimal"
                       showError={false}
+                      onValueChange={onPurchaseDiscountAmountChange}
+                      disabled={isPending}
+                    />
+                  </div>
+                  <div className="border-r border-b p-2">
+                    <Label>VAT (%)</Label>
+                  </div>
+                  <div className="border-b">
+                    <InputField
+                      control={control}
+                      name="vatPercent"
+                      className="rounded-none border-none"
+                      placeholder="VAT percent"
+                      type="number"
+                      min={0}
+                      step="any"
+                      inputMode="decimal"
+                      showError={false}
+                      onValueChange={onPurchaseVatPercentChange}
+                      disabled={isPending}
+                    />
+                  </div>
+                  <div className="border-r border-b p-2">
+                    <Label>VAT amount</Label>
+                  </div>
+                  <div className="border-b">
+                    <InputField
+                      control={control}
+                      name="vatAmount"
+                      className="rounded-none border-none"
+                      placeholder="VAT amount"
+                      type="number"
+                      min={0}
+                      step="any"
+                      inputMode="decimal"
+                      showError={false}
+                      onValueChange={onPurchaseVatAmountChange}
                       disabled={isPending}
                     />
                   </div>
@@ -397,7 +575,7 @@ function PurchaseMedicineItems({
         <GridTableHeader>
           <GridTableRow>
             <GridTableHead span={1}></GridTableHead>
-            <GridTableHead span={4}>
+            <GridTableHead span={3}>
               <Label>Medicine</Label>
             </GridTableHead>
             <GridTableHead span={2}>
@@ -406,8 +584,11 @@ function PurchaseMedicineItems({
             <GridTableHead span={2}>
               <Label>Cost / unit</Label>
             </GridTableHead>
-            <GridTableHead span={2}>
+            <GridTableHead span={1}>
               <Label>Sell / unit</Label>
+            </GridTableHead>
+            <GridTableHead span={2}>
+              <Label>VAT</Label>
             </GridTableHead>
             <GridTableHead span={1} />
           </GridTableRow>
@@ -439,7 +620,7 @@ function PurchaseMedicineItems({
                     {`${idx + 1}.`}
                   </div>
                 </GridTableCell>
-                <GridTableCell span={4}>
+                <GridTableCell span={3}>
                   <div className="flex min-w-0 flex-col px-2 py-1.5">
                     <span className="truncate text-sm font-medium">
                       {field.medicineName || "—"}
@@ -461,9 +642,23 @@ function PurchaseMedicineItems({
                     {formatCurrency(Number(field.costPerUnit))}
                   </div>
                 </GridTableCell>
-                <GridTableCell span={2}>
+                <GridTableCell span={1}>
                   <div className="flex h-7 items-center px-2 text-xs">
                     {formatCurrency(Number(field.sellPerUnit))}
+                  </div>
+                </GridTableCell>
+                <GridTableCell span={2}>
+                  <div className="flex h-7 items-center px-2 text-xs tabular-nums">
+                    {[
+                      Number(field.vatPercent) > 0
+                        ? `${Number(field.vatPercent)}%`
+                        : "",
+                      Number(field.vatAmount) > 0
+                        ? formatCurrency(Number(field.vatAmount))
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "—"}
                   </div>
                 </GridTableCell>
                 <GridTableCell span={1}>
@@ -505,7 +700,7 @@ function PurchaseMedicineAddRow({
     resolver: zodResolver(purchaseMedicineFormItem),
     defaultValues: defaultItemValue,
   });
-  const { control, setValue, setError, handleSubmit, reset } = form;
+  const { control, setValue, getValues, setError, handleSubmit, reset } = form;
   const isNew = useWatch({ control, name: "isNew" });
 
   const onMedicineTextChange = useCallback(() => {
@@ -531,6 +726,69 @@ function PurchaseMedicineAddRow({
     [setValue]
   );
 
+  const getLineTotal = useCallback(() => {
+    const qty = Number(getValues("qtyPurchased")) || 0;
+    const cost = Number(getValues("costPerUnit")) || 0;
+    return qty * cost;
+  }, [getValues]);
+
+  const onQtyOrCostChange = useCallback(() => {
+    const base = getLineTotal();
+    const percent = getValues("vatPercent");
+    const amount = getValues("vatAmount");
+
+    if (percent !== "" && percent !== undefined) {
+      if (base > 0) {
+        setValue(
+          "vatAmount",
+          String(roundTwo((base * (Number(percent) || 0)) / 100)),
+          { shouldDirty: true }
+        );
+      }
+      return;
+    }
+
+    if (amount !== "" && amount !== undefined && base > 0) {
+      setValue(
+        "vatPercent",
+        String(roundTwo(((Number(amount) || 0) / base) * 100)),
+        { shouldDirty: true }
+      );
+    }
+  }, [getLineTotal, getValues, setValue]);
+
+  const onVatPercentChange = useCallback(
+    (value: string) => {
+      if (value === "") {
+        setValue("vatAmount", "", { shouldDirty: true });
+        return;
+      }
+      const base = getLineTotal();
+      setValue(
+        "vatAmount",
+        base > 0 ? String(roundTwo((base * (Number(value) || 0)) / 100)) : "",
+        { shouldDirty: true }
+      );
+    },
+    [getLineTotal, setValue]
+  );
+
+  const onVatAmountChange = useCallback(
+    (value: string) => {
+      if (value === "") {
+        setValue("vatPercent", "", { shouldDirty: true });
+        return;
+      }
+      const base = getLineTotal();
+      setValue(
+        "vatPercent",
+        base > 0 ? String(roundTwo(((Number(value) || 0) / base) * 100)) : "",
+        { shouldDirty: true }
+      );
+    },
+    [getLineTotal, setValue]
+  );
+
   const onAddItem = handleSubmit(
     (values) => {
       onAdd(values);
@@ -548,7 +806,7 @@ function PurchaseMedicineAddRow({
       <GridTable>
         <GridTableBody>
           <GridTableRow className="items-start">
-            <GridTableCell span={5} className="min-w-0">
+            <GridTableCell span={6} className="min-w-0">
               <MedicineSearchableInputField
                 control={control}
                 showAddon={false}
@@ -560,9 +818,10 @@ function PurchaseMedicineAddRow({
                 onOptionSelect={onMedicineSelect}
                 requiredField
                 disabled={isPending}
+                showError={false}
               />
             </GridTableCell>
-            <GridTableCell span={3} className="min-w-0">
+            <GridTableCell span={2} className="min-w-0">
               <InputField
                 control={control}
                 name="qtyPurchased"
@@ -571,8 +830,10 @@ function PurchaseMedicineAddRow({
                 type="number"
                 min={1}
                 inputMode="numeric"
+                onValueChange={onQtyOrCostChange}
                 requiredField
                 disabled={isPending}
+                showError={false}
               />
             </GridTableCell>
             <GridTableCell span={2} className="min-w-0">
@@ -584,8 +845,10 @@ function PurchaseMedicineAddRow({
                 type="number"
                 min={0}
                 inputMode="decimal"
+                onValueChange={onQtyOrCostChange}
                 requiredField
                 disabled={isPending}
+                showError={false}
               />
             </GridTableCell>
             <GridTableCell span={2} className="min-w-0">
@@ -599,7 +862,40 @@ function PurchaseMedicineAddRow({
                 inputMode="decimal"
                 requiredField
                 disabled={isPending}
+                showError={false}
               />
+            </GridTableCell>
+          </GridTableRow>
+          <GridTableRow className="items-start border-t">
+            <GridTableCell span={12} className="min-w-0">
+              <div className="grid grid-cols-2">
+                <InputField
+                  control={control}
+                  name="vatPercent"
+                  className="rounded-none border-none"
+                  placeholder="VAT %"
+                  type="number"
+                  min={0}
+                  step="any"
+                  inputMode="decimal"
+                  onValueChange={onVatPercentChange}
+                  disabled={isPending}
+                  showError={false}
+                />
+                <InputField
+                  control={control}
+                  name="vatAmount"
+                  className="rounded-none border-none"
+                  placeholder="VAT amount"
+                  type="number"
+                  min={0}
+                  step="any"
+                  inputMode="decimal"
+                  onValueChange={onVatAmountChange}
+                  disabled={isPending}
+                  showError={false}
+                />
+              </div>
             </GridTableCell>
           </GridTableRow>
           {isNew && (
@@ -611,6 +907,7 @@ function PurchaseMedicineAddRow({
                   className="rounded-none border-none"
                   placeholder="Generic name"
                   disabled={isPending}
+                  showError={false}
                 />
               </GridTableCell>
               <GridTableCell span={2} className="min-w-0">
@@ -620,6 +917,7 @@ function PurchaseMedicineAddRow({
                   className="rounded-none border-none"
                   placeholder="Strength (e.g. 500mg)"
                   disabled={isPending}
+                  showError={false}
                 />
               </GridTableCell>
               <GridTableCell span={3} className="min-w-0">

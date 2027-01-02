@@ -225,6 +225,112 @@ describe("purchase create procedure", () => {
 
     expect(await db.select().from(PurchaseTable)).toHaveLength(0);
   });
+
+  it("sums item VAT into the overall purchase VAT and total", async () => {
+    const { context } = createContext(db);
+
+    const result = await call(
+      purchaseCreateProcedure,
+      {
+        ...createPurchaseInput({
+          discountAmount: 0,
+          totalAmount: 115,
+          paidAmount: 0,
+        }),
+        items: [
+          {
+            isNew: false,
+            medicineId: MEDICINE_ID,
+            medicineName: "Napa",
+            qtyPurchased: 4,
+            costPerUnit: 25,
+            sellPerUnit: 30,
+            vatPercent: 15,
+          },
+        ],
+      },
+      { context }
+    );
+
+    expect(result.data).toMatchObject({
+      subtotalAmount: 100,
+      vatPercent: 15,
+      vatAmount: 15,
+      totalAmount: 115,
+    });
+
+    const [item] = await db.select().from(PurchaseItemTable);
+    expect(item).toMatchObject({ vatPercent: 15, vatAmount: 15 });
+  });
+
+  it("allows overriding the overall VAT on the purchase", async () => {
+    const { context } = createContext(db);
+
+    const result = await call(
+      purchaseCreateProcedure,
+      {
+        ...createPurchaseInput({
+          discountAmount: 0,
+          totalAmount: 112,
+          paidAmount: 0,
+        }),
+        items: [
+          {
+            isNew: false,
+            medicineId: MEDICINE_ID,
+            medicineName: "Napa",
+            qtyPurchased: 4,
+            costPerUnit: 25,
+            sellPerUnit: 30,
+            vatPercent: 10,
+          },
+        ],
+        vatAmount: 12,
+      },
+      { context }
+    );
+
+    expect(result.data).toMatchObject({
+      vatPercent: 12,
+      vatAmount: 12,
+      totalAmount: 112,
+    });
+  });
+
+  it("derives item VAT percent from a fixed VAT amount", async () => {
+    const { context } = createContext(db);
+
+    const result = await call(
+      purchaseCreateProcedure,
+      {
+        ...createPurchaseInput({
+          discountAmount: 0,
+          totalAmount: 110,
+          paidAmount: 0,
+        }),
+        items: [
+          {
+            isNew: false,
+            medicineId: MEDICINE_ID,
+            medicineName: "Napa",
+            qtyPurchased: 4,
+            costPerUnit: 25,
+            sellPerUnit: 30,
+            vatAmount: 10,
+          },
+        ],
+      },
+      { context }
+    );
+
+    expect(result.data).toMatchObject({
+      vatPercent: 10,
+      vatAmount: 10,
+      totalAmount: 110,
+    });
+    const [item] = await db.select().from(PurchaseItemTable);
+    expect(item).toMatchObject({ vatPercent: 10, vatAmount: 10 });
+  });
 });
 
 describe("purchase stats procedure", () => {
