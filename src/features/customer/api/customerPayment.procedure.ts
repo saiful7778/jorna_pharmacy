@@ -123,6 +123,7 @@ export const createCustomerPaymentProcedure = customerImpl.payment.create
               isNull(SaleTable.deletedAt)
             )
           )
+          .limit(1)
       : await context.db
           .select({
             id: SaleTable.id,

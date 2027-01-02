@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { Atom, useAtom } from "@effect-atom/atom-react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -49,13 +49,13 @@ export function CustomerPaymentCreateDialog({
 
   const form = useForm<
     CustomerPaymentCreateInputType,
-    any,
+    unknown,
     CustomerPaymentCreateType
   >({
     resolver: zodResolver(customerPaymentCreateSchema),
     defaultValues: {
       customerId: customerId ?? "",
-      saleId: saleId ?? "",
+      saleId,
       amount: "",
       note: "",
     },
@@ -66,28 +66,30 @@ export function CustomerPaymentCreateDialog({
   useEffect(() => {
     if (!open) return;
 
-    if (customerId) {
-      setValue("customerId", customerId);
-    }
-    if (saleId) {
-      setValue("saleId", saleId);
-    }
-
-    return () => {
-      reset({
-        customerId: undefined,
-        saleId: undefined,
-        amount: "",
-        note: "",
-      });
-    };
-  }, [open, reset, customerId, saleId, setValue]);
+    reset({
+      customerId: customerId ?? "",
+      saleId,
+      amount: "",
+      note: "",
+    });
+  }, [customerId, saleId, open, reset]);
 
   const formCustomerId = useWatch({
     control: form.control,
     name: "customerId",
-    defaultValue: customerId,
+    defaultValue: customerId ?? "",
   });
+
+  const previousCustomerIdRef = useRef(formCustomerId);
+
+  useEffect(() => {
+    if (customerId) return;
+
+    if (previousCustomerIdRef.current !== formCustomerId) {
+      setValue("saleId", undefined);
+      previousCustomerIdRef.current = formCustomerId;
+    }
+  }, [customerId, formCustomerId, setValue]);
 
   const { mutate, isPending } = useCreateCustomerPayment<
     keyof CustomerPaymentCreateType
@@ -127,10 +129,11 @@ export function CustomerPaymentCreateDialog({
                   name="customerId"
                   label="Customer"
                   requiredField
+                  fetchApi={open}
                   disabled={isPending}
                 />
               )}
-              {!saleId && (
+              {formCustomerId && (
                 <SaleSelectorField
                   control={form.control}
                   name="saleId"
