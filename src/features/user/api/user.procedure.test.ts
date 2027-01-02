@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestDatabase } from "#/db/clients/drizzle-client.mock";
 import type { MockDatabaseType } from "#/db/clients/drizzle-client.mock";
 import { RoleTable, UserRoleTable, UserTable } from "#/db/schemas";
-import type { ORPCContext } from "#/types/orpc.types";
+import type { ORPCContext } from "#/oRPC/orpc.types";
 
 import {
   listUserForSearchProcedure,

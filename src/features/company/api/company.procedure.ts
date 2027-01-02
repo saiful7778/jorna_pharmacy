@@ -11,7 +11,7 @@ import {
   userPermissionMiddleware,
 } from "#/oRPC/middleware/auth.middleware";
 import { errorMiddleware } from "#/oRPC/middleware/error.middleware";
-import type { ORPCContext } from "#/types/orpc.types";
+import type { ORPCContext } from "#/oRPC/orpc.types";
 import { apiResponse } from "#/utils/apiResponse";
 
 import { companyContract } from "./company.contract";

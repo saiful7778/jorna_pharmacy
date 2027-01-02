@@ -8,7 +8,7 @@ import {
 } from "#/db/schemas/enums/zod-db-enums";
 import { apiOutputSchema } from "#/lib/zod-schemas/apiOutputSchema";
 import { baseContract } from "#/oRPC/orpc.contract-base";
-import type { InferContractRouterType } from "#/types/orpc.types";
+import type { InferContractRouterType } from "#/oRPC/orpc.types";
 
 const tags = ["Role & Permissions"] as const;
 

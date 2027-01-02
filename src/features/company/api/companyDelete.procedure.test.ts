@@ -16,7 +16,7 @@ import {
   UserTable,
 } from "#/db/schemas";
 import { deletePurchaseProcedure } from "#/features/purchase/api/purchaseDelete.procedure";
-import type { ORPCContext } from "#/types/orpc.types";
+import type { ORPCContext } from "#/oRPC/orpc.types";
 
 import {
   deleteAllCompanyProcedure,

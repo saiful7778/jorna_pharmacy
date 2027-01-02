@@ -7,7 +7,7 @@ import { apiOutputSchema } from "#/lib/zod-schemas/apiOutputSchema";
 import { paginateInputSchema } from "#/lib/zod-schemas/paginateInputSchema";
 import { paginateOutputSchema } from "#/lib/zod-schemas/paginateOutputSchema";
 import { baseContract } from "#/oRPC/orpc.contract-base";
-import type { InferContractRouterType } from "#/types/orpc.types";
+import type { InferContractRouterType } from "#/oRPC/orpc.types";
 
 import { saleClosingCreateSchema } from "../saleClosing.schema";
 

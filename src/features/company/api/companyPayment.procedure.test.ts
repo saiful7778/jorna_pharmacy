@@ -10,7 +10,7 @@ import {
   PurchaseTable,
   UserTable,
 } from "#/db/schemas";
-import type { ORPCContext } from "#/types/orpc.types";
+import type { ORPCContext } from "#/oRPC/orpc.types";
 
 import {
   companyPaymentStatsProcedure,

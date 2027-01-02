@@ -1,7 +1,7 @@
 import { isDefinedError } from "@orpc/client";
 import type { CommonORPCErrorCode, ORPCError } from "@orpc/client";
 
-import type { FieldError } from "#/types/orpc.types";
+import type { FieldError } from "#/oRPC/orpc.types";
 
 export interface FormattedError<TFieldNames> {
   type: "validation" | "general";

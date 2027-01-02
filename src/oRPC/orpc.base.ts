@@ -2,7 +2,7 @@ import { os } from "@orpc/server";
 import z from "zod";
 
 import { getApiMessages } from "#/constant/apiMessage";
-import type { ORPCContext } from "#/types/orpc.types";
+import type { ORPCContext } from "#/oRPC/orpc.types";
 
 export const baseOs = os.$context<ORPCContext>().errors({
   UNAUTHORIZED: {

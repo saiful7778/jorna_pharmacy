@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 
 import { formatOrpcError } from "#/oRPC/formatOrpcError";
 import { orpcTQClient } from "#/oRPC/orpc";
-import type { IApiHookInput } from "#/types/orpc.types";
+import type { IApiHookInput } from "#/oRPC/orpc.types";
 
 export function useCreateCustomerPayment<TFieldNames>({
   onRequestStart,

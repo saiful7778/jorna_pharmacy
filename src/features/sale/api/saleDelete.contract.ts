@@ -6,7 +6,7 @@ import { apiOutputSchema } from "#/lib/zod-schemas/apiOutputSchema";
 import { paginateInputSchema } from "#/lib/zod-schemas/paginateInputSchema";
 import { paginateOutputSchema } from "#/lib/zod-schemas/paginateOutputSchema";
 import { baseContract } from "#/oRPC/orpc.contract-base";
-import type { InferContractRouterType } from "#/types/orpc.types";
+import type { InferContractRouterType } from "#/oRPC/orpc.types";
 
 const saleDeleteBaseContract = baseContract.errors({
   NOT_FOUND: { status: 404, message: getApiMessages().SALE.NOT_FOUND },

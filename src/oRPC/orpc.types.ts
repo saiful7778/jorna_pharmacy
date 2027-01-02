@@ -8,7 +8,7 @@ import type { DatabaseType } from "#/db/clients/drizzle-client";
 import type { AuthSession, AuthUser } from "#/features/auth/auth.server-config";
 import type { MailService } from "#/mail/services/mail.service";
 
-import type { PermissionType, RoleType } from ".";
+import type { PermissionType, RoleType } from "../types";
 
 export interface ORPCContext {
   reqHeaders: Readonly<Headers>;
