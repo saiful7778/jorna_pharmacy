@@ -1,6 +1,9 @@
 import z from "zod";
 
-import { emptyStrSchema } from "#/lib/zod-schemas/baseZodSchema";
+import {
+  emptyStrNumToUndefined,
+  emptyStrSchema,
+} from "#/lib/zod-schemas/baseZodSchema";
 
 export const companyCreateSchema = z.object({
   name: z
@@ -25,9 +28,11 @@ export type CompanyUpdateInputType = z.input<typeof companyUpdateSchema>;
 export const companyPaymentCreateSchema = z.object({
   companyId: z.uuid("Company is required"),
   purchaseId: z.uuid().optional(),
-  amount: z.coerce
-    .number({ error: "Payment amount is required" })
-    .positive("Payment amount must be greater than 0"),
+  amount: emptyStrNumToUndefined(
+    z
+      .number({ error: "Payment amount is required" })
+      .positive("Payment amount must be greater than 0")
+  ),
   note: emptyStrSchema.optional(),
 });
 export type CompanyPaymentCreateType = z.infer<

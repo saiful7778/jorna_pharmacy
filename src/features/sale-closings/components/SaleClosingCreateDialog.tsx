@@ -34,7 +34,7 @@ const openSaleClosingCreateDialog = Atom.make(false).pipe(Atom.keepAlive);
 const getFormInitialValue = (): SaleClosingCreateInputType => ({
   totalSales: "",
   totalSalary: "",
-  totalExpenses: "0",
+  totalExpenses: "",
   countedCash: "",
   note: "",
 });

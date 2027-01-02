@@ -1,7 +1,10 @@
 import z from "zod";
 
 import { MedicineTypeEnumSchema } from "#/db/schemas/enums/zod-db-enums";
-import { emptyStrSchema } from "#/lib/zod-schemas/baseZodSchema";
+import {
+  emptyStrNumToUndefined,
+  emptyStrSchema,
+} from "#/lib/zod-schemas/baseZodSchema";
 
 /**
  * The company picker clears to an empty string, which means "no company".
@@ -31,11 +34,13 @@ export const medicineCreateSchema = z.object({
     .min(1, "Base unit is required")
     .max(50, "Base unit is too long"),
   rackLocation: emptyStrSchema.optional(),
-  minimumStock: z.coerce
-    .number()
-    .int("Minimum stock must be a whole number")
-    .nonnegative("Minimum stock cannot be negative")
-    .default(0),
+  minimumStock: emptyStrNumToUndefined(
+    z
+      .number()
+      .int("Minimum stock must be a whole number")
+      .nonnegative("Minimum stock cannot be negative")
+      .default(0)
+  ),
 });
 export type MedicineCreateType = z.infer<typeof medicineCreateSchema>;
 export type MedicineCreateInputType = z.input<typeof medicineCreateSchema>;

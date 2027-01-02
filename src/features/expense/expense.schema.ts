@@ -3,18 +3,15 @@ import z from "zod";
 import { EXPENSE_CATEGORY } from "#/db/schemas/enums/enum-values";
 import { ExpenseCategoryEnumSchema } from "#/db/schemas/enums/zod-db-enums";
 import type { ExpenseCategoryEnumType } from "#/db/schemas/enums/zod-db-enums";
-
-const amountSchema = z.preprocess(
-  (value) =>
-    value === "" || value === null || value === undefined ? undefined : value,
-  z.coerce
-    .number({ error: "Amount is required" })
-    .positive("Amount must be greater than 0")
-);
+import { emptyStrNumToUndefined } from "#/lib/zod-schemas/baseZodSchema";
 
 export const expenseCreateSchema = z.object({
   category: ExpenseCategoryEnumSchema,
-  amount: amountSchema,
+  amount: emptyStrNumToUndefined(
+    z
+      .number({ error: "Amount is required" })
+      .positive("Amount must be greater than 0")
+  ),
   note: z.string().max(500, "Note is too long").optional(),
 });
 export type ExpenseCreateType = z.infer<typeof expenseCreateSchema>;

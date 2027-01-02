@@ -1,18 +1,17 @@
 import z from "zod";
 
+import { emptyStrNumToUndefined } from "#/lib/zod-schemas/baseZodSchema";
+
 const requiredAmountSchema = (label: string) =>
-  z.preprocess(
-    (value) => (value === "" || value === null ? undefined : value),
-    z.coerce
+  emptyStrNumToUndefined(
+    z
       .number({ error: `${label} is required` })
       .nonnegative(`${label} cannot be negative`)
   );
 
 const optionalAmountSchema = (label: string) =>
-  z.preprocess(
-    (value) =>
-      value === "" || value === null || value === undefined ? undefined : value,
-    z.coerce
+  emptyStrNumToUndefined(
+    z
       .number({ error: `${label} must be a number` })
       .nonnegative(`${label} cannot be negative`)
       .optional()

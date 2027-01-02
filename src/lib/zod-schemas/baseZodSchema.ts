@@ -75,3 +75,21 @@ export type RangeSearchEnum = z.infer<typeof RangeSearchEnumSchema>;
 export const emptyStrSchema = z
   .string()
   .transform((val) => (val === "" ? undefined : val));
+
+export const emptyStrToUndefined = <T extends z.ZodType>(schema: T) =>
+  z.preprocess(
+    (value) =>
+      value === "" || value === null || value === undefined ? undefined : value,
+    schema
+  );
+
+export const emptyStrNumToUndefined = <T extends z.ZodType>(schema: T) =>
+  z.preprocess(
+    (value) =>
+      value === "" || value === null || value === undefined
+        ? undefined
+        : typeof value === "string"
+          ? Number(value)
+          : value,
+    schema
+  );
