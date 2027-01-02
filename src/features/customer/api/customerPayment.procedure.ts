@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNull, lt, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, lt, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 
@@ -192,6 +192,13 @@ export const customerPaymentStatsProcedure = customerImpl.payment.stats
     ])
   )
   .handler(async ({ context, input }) => {
+    const paymentPaginateOption = buildPaginateOptions(
+      {
+        customerId: CustomerPaymentTable.customerId,
+        createdAt: CustomerPaymentTable.createdAt,
+      },
+      input
+    );
     const salePaginateOption = buildPaginateOptions(
       {
         customerId: SaleTable.customerId,
@@ -200,46 +207,48 @@ export const customerPaymentStatsProcedure = customerImpl.payment.stats
       input
     );
 
+    const paymentWhere: Array<SQL> = [isNull(CustomerPaymentTable.deletedAt)];
     const saleWhere: Array<SQL> = [isNull(SaleTable.deletedAt)];
-    if (salePaginateOption.where) saleWhere.push(salePaginateOption.where);
 
-    const saleIdsSubquery = context.db
-      .select({ id: SaleTable.id })
-      .from(SaleTable)
-      .where(and(...saleWhere));
+    if (paymentPaginateOption.where) {
+      paymentWhere.push(paymentPaginateOption.where);
+    }
+    if (salePaginateOption.where) {
+      saleWhere.push(salePaginateOption.where);
+    }
 
-    const [saleTotals] = await context.db
-      .select({
-        totalSales: sql<number>`COALESCE(SUM(${SaleTable.totalAmount}), 0)`,
-        count: sql<number>`COUNT(*)`,
-        lastPurchaseAt: sql<number>`MAX(${SaleTable.createdAt})`,
-      })
-      .from(SaleTable)
-      .where(and(...saleWhere));
+    const [paymentTotals, saleTotals] = await Promise.all([
+      // Get total paid amount
+      context.db
+        .select({
+          total: sql<number>`COALESCE(SUM(${CustomerPaymentTable.amount}), 0)`,
+          count: sql<number>`COUNT(*)`,
+        })
+        .from(CustomerPaymentTable)
+        .where(and(...paymentWhere)),
 
-    const [paymentTotals] = await context.db
-      .select({
-        total: sql<number>`COALESCE(SUM(${CustomerPaymentTable.amount}), 0)`,
-        count: sql<number>`COUNT(*)`,
-      })
-      .from(CustomerPaymentTable)
-      .where(
-        and(
-          isNull(CustomerPaymentTable.deletedAt),
-          inArray(CustomerPaymentTable.saleId, saleIdsSubquery)
-        )
-      );
+      // Get total sales amount and paid amount from sales table
+      context.db
+        .select({
+          totalSales: sql<number>`COALESCE(SUM(${SaleTable.totalAmount}), 0)`,
+          count: sql<number>`COUNT(*)`,
+          lastPurchaseAt: sql<number>`MAX(${SaleTable.createdAt})`,
+        })
+        .from(SaleTable)
+        .where(and(...saleWhere)),
+    ]);
 
-    const totalSales = Number(saleTotals?.totalSales ?? 0);
-    const totalPaid = Number(paymentTotals?.total ?? 0);
+    const totalSales = Number(saleTotals[0]?.totalSales ?? 0);
+    const totalPaid = Number(paymentTotals[0]?.total ?? 0);
+    const lastPurchaseAt = saleTotals[0]?.lastPurchaseAt;
+
     const dueAmount = totalSales - totalPaid;
-    const lastPurchaseAt = saleTotals?.lastPurchaseAt;
 
     return apiResponse(getApiMessages().CUSTOMER.PAYMENT.GET_STATS, {
       totalPaid,
       dueAmount,
-      saleCount: Number(saleTotals?.count ?? 0),
-      paymentCount: Number(paymentTotals?.count ?? 0),
+      saleCount: Number(saleTotals[0]?.count ?? 0),
+      paymentCount: Number(paymentTotals[0]?.count ?? 0),
       totalSales,
       lastPurchaseAt: lastPurchaseAt ? new Date(lastPurchaseAt) : undefined,
     });

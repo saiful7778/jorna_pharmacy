@@ -233,4 +233,25 @@ describe("customer payment procedures", () => {
       new Date("2026-02-10T10:00:00.000Z")
     );
   });
+
+  it("includes general payments in stats", async () => {
+    await db.insert(CustomerPaymentTable).values([
+      { customerId: CUSTOMER_ID, saleId: SALE_ONE_ID, amount: 40 },
+      { customerId: CUSTOMER_ID, amount: 15 },
+    ]);
+
+    const result = await call(
+      customerPaymentStatsProcedure,
+      { filter: { customerId: CUSTOMER_ID } },
+      buildContext(db)
+    );
+
+    expect(result.data).toMatchObject({
+      totalPaid: 55,
+      dueAmount: 95,
+      saleCount: 2,
+      paymentCount: 2,
+      totalSales: 150,
+    });
+  });
 });
